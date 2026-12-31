@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Class Resources</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            bengali: ['"Noto Sans Bengali"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+    }
+    .card-hover {
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+    }
+    .fade-in {
+      animation: fadeIn 0.24s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button type="button" onclick="navigateToHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold leading-tight text-slate-900 dark:text-white">Free Class Resources</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">বাংলাদেশের সকল স্কুল, কলেজ ও এডমিশন কোর্স ডিরেক্টরি</p>
+        </div>
+      </button>
+
+      <!-- Light/Dark Mode Toggle -->
+      <button type="button" id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0" aria-label="থিম পরিবর্তন">
+        <svg class="w-5 h-5 text-amber-500 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg class="w-5 h-5 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Quick Stats Bar -->
+    <section id="statsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6" aria-label="পরিসংখ্যান"></section>
+
+    <!-- Search & Filter Toolbar -->
+    <div class="mb-6 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div class="relative flex-1 max-w-2xl">
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="সার্চ করুন: কোর্স, বিষয় বা প্ল্যাটফর্মের নাম"
+          class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500 transition-all shadow-sm"
+        />
+        <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" aria-label="সার্চ মুছুন">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Paid / Free Filter Pills -->
+      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 self-start md:self-auto" role="group" aria-label="কোর্স ফিল্টার">
+        <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">
+          সবগুলো
+        </button>
+        <button type="button" data-filter="free" onclick="setFilter('free')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          ফ্রি
+        </button>
+        <button type="button" data-filter="paid" onclick="setFilter('paid')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          পেইড
+        </button>
+      </div>
+    </div>
+
+    <!-- Breadcrumb & Back Navigation Bar -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-sm">
+      <nav id="breadcrumb" class="flex flex-wrap items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400" aria-label="ব্রেডক্রাম্ব"></nav>
+      <button type="button" id="backBtn" onclick="goBack()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-emerald-700 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        পিছনে যান
+      </button>
+    </div>
+
+    <!-- Section Header -->
+    <div id="sectionHeader" class="mb-5"></div>
+
+    <!-- Dynamic Grid Container -->
+    <div id="contentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 fade-in"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">কোনো কোর্স বা ফলাফল পাওয়া যায়নি</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">অন্য কোনো শব্দ দিয়ে সার্চ করুন অথবা ফিল্টার পরিবর্তন করে দেখুন।</p>
+      <button type="button" onclick="resetAll()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors">
+        সবগুলো দেখুন
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 py-5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p><strong>Free Class Resources</strong> — সকল বাটন সরাসরি সংশ্লিষ্ট প্ল্যাটফর্মের অফিসিয়াল ওয়েবসাইটে নিয়ে যাবে। কোর্সের ফি ও ব্যাচ সময়সূচি পরিবর্তনশীল।</p>
+    </div>
+  </footer>
+
+  <script>
+    // =====================================================
+    // Category Metadata
+    // =====================================================
+    const CATEGORY_META = {
+      school: {
+        name: 'স্কুল / SSC',
+        desc: 'ক্লাস ৫-৮ এবং ৯-১০ (বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)',
+        icon: 'school'
+      },
+      college: {
+        name: 'কলেজ / HSC',
+        desc: 'বিজ্ঞান, মানবিক, ব্যবসায় শিক্ষা ও আবশ্যিক (BEI)',
+        icon: 'college'
+      },
+      admission: {
+        name: 'এডমিশন',
+        desc: 'মেডিকেল, ইঞ্জিনিয়ারিং, ভার্সিটি ও গুচ্ছ ভর্তি প্রস্তুতি',
+        icon: 'admission'
+      },
+      free_practice: {
+        name: 'ফ্রি ও প্র্যাকটিস',
+        desc: 'ফ্রি নোট, ভিডিও লাইব্রেরি, প্রশ্নব্যাংক ও মডেল টেস্ট',
+        icon: 'practice'
+      }
+    };
+
+    // =====================================================
+    // All 14 Platforms & Courses Data
+    // =====================================================
+    const EDTECH_DATA = [
+      {
+        id: '10ms',
+        name: '10 Minute School',
+        bnName: 'টেন মিনিট স্কুল',
+        tagline: 'স্কুল, কলেজ, এডমিশন ও স্কিল ডেভেলপমেন্টের বৃহত্তম অনলাইন প্ল্যাটফর্ম',
+        url: 'https://10minuteschool.com',
+        domain: '10minuteschool.com',
+        shortCode: '10MS',
+        brandBg: '#E11D48',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-8 Online Batch', desc: 'সকল বিষয়ের লাইভ ক্লাস, রেকর্ডেড ভিডিও, লেকচার শিট ও মডেল টেস্ট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Full Academic Batch - Science', desc: 'পদার্থ, রসায়ন, উচ্চতর গণিত ও জীববিজ্ঞানসহ সকল বিষয়ের পূর্ণাঙ্গ প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Test Paper Solving & Model Test', desc: 'বোর্ড পরীক্ষার আগে টেস্ট পেপার সমাধান ও পূর্ণাঙ্গ মডেল টেস্ট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'school', group: 'Class 9-10 (Humanities)', groupBn: 'ক্লাস ৯-১০ (মানবিক)', title: 'SSC Full Academic Batch - Arts', desc: 'মানবিক বিভাগের সকল আবশ্যিক ও বিভাগীয় বিষয়ের লাইভ ক্লাস ও নোট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'school', group: 'Class 9-10 (Business Studies)', groupBn: 'ক্লাস ৯-১০ (ব্যবসায় শিক্ষা)', title: 'SSC Full Academic Batch - Commerce', desc: 'হিসাববিজ্ঞান, ফিন্যান্স ও ব্যবসায় উদ্যোগসহ সকল বিষয়ের ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Free Class 6-10 Video Library', desc: 'ষষ্ঠ থেকে দশম শ্রেণির অধ্যায়ভিত্তিক ফ্রি একাডেমিক ভিডিও ও রিসোর্স।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://10minuteschool.com/academic/' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science Academic Batch', desc: 'পদার্থ, রসায়ন, উচ্চতর গণিত ও জীববিজ্ঞান ১ম ও ২য় পত্রের লাইভ ক্লাস ও নোট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'college', group: 'HSC Humanities', groupBn: 'HSC মানবিক', title: 'HSC Humanities Batch', desc: 'পৌরনীতি, অর্থনীতি, ভূগোল ও ইতিহাসসহ মানবিক বিভাগের একাডেমিক ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'college', group: 'HSC Business Studies', groupBn: 'HSC ব্যবসায় শিক্ষা', title: 'HSC Business Studies Batch', desc: 'হিসাববিজ্ঞান, ফিন্যান্স, ম্যানেজমেন্ট ও মার্কেটিং বিষয়ের ম্যাথ সলভসহ ক্লাস।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'college', group: 'HSC Common (Bangla, English, ICT)', groupBn: 'HSC আবশ্যিক (BEI)', title: 'HSC Bangla, English, ICT (BEI) Batch', desc: 'সকল বিভাগের শিক্ষার্থীদের জন্য আবশ্যিক ৩টি বিষয়ের পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: "Varsity 'A' Unit & GST", groupBn: "ভার্সিটি 'ক' ইউনিট ও গুচ্ছ", title: "Varsity 'A' Unit + GST Admission Course", desc: 'ঢাকা বিশ্ববিদ্যালয় ও সকল পাবলিক বিশ্ববিদ্যালয়ের বিজ্ঞান ইউনিটের প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: "Varsity 'B' & 'C' Unit", groupBn: "ভার্সিটি 'খ' ও 'গ' ইউনিট", title: "Varsity 'B' Unit Admission", desc: 'মানবিক বিভাগের বিশ্ববিদ্যালয় ভর্তি পরীক্ষার পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: "Varsity 'B' & 'C' Unit", groupBn: "ভার্সিটি 'খ' ও 'গ' ইউনিট", title: "Varsity 'C' Unit Admission", desc: 'ব্যবসায় শিক্ষা বিভাগের বিশ্ববিদ্যালয় ভর্তি পরীক্ষার পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Course', desc: 'বায়োলজি, কেমিস্ট্রি, ফিজিক্স, ইংরেজি ও সাধারণ জ্ঞানের পূর্ণাঙ্গ প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: 'Engineering (BUET/CKRUET)', groupBn: 'ইঞ্জিনিয়ারিং (BUET/CKRUET)', title: 'Engineering Admission Course', desc: 'বুয়েট ও প্রকৌশল বিশ্ববিদ্যালয়ের লিখিত ও MCQ প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://10minuteschool.com' },
+          { category: 'free_practice', group: 'Free Video Library', groupBn: 'ফ্রি ভিডিও লাইব্রেরি', title: 'Free Class 6-10 Video Library', desc: 'বিনামূল্যে একাডেমিক ভিডিও ক্লাস ও রিসোর্স।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://10minuteschool.com/academic/' }
+        ]
+      },
+      {
+        id: 'shikho',
+        name: 'Shikho',
+        bnName: 'শিখো',
+        tagline: 'অ্যানিমেটেড ভিডিও লেসন, স্মার্ট নোট ও AI লার্নিং অভিজ্ঞতা',
+        url: 'https://shikho.com',
+        domain: 'shikho.com',
+        shortCode: 'শিখো',
+        brandBg: '#7C3AED',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-8 Academic Program', desc: 'অ্যানিমেটেড ভিডিও লেসন ও নিয়মিত লাইভ ক্লাসের মাধ্যমে জুনিয়র শ্রেণির প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Science Animated Live Batch', desc: 'বিজ্ঞান বিভাগের লাইভ ক্লাস, স্মার্ট নোট ও অ্যানিমেটেড ভিজুয়ালাইজেশন।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'school', group: 'Class 9-10 (Humanities)', groupBn: 'ক্লাস ৯-১০ (মানবিক)', title: 'SSC Arts Animated Live Batch', desc: 'মানবিক বিভাগের শিক্ষার্থীদের জন্য গুছানো লাইভ ব্যাচ ও নোট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'school', group: 'Class 9-10 (Business Studies)', groupBn: 'ক্লাস ৯-১০ (ব্যবসায় শিক্ষা)', title: 'SSC Commerce Animated Live Batch', desc: 'ব্যবসায় শিক্ষা বিভাগের জন্য লাইভ ক্লাস ও স্মার্ট নোট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Target GPA-5 Revision', desc: 'SSC পরীক্ষার আগে দ্রুত রিভিশন ও পূর্ণাঙ্গ মডেল টেস্ট ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science Animated + Live Program', desc: 'পদার্থ, রসায়ন, গণিত ও জীববিজ্ঞানের অ্যানিমেটেড ও লাইভ ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'college', group: 'HSC Humanities', groupBn: 'HSC মানবিক', title: 'HSC Humanities & Commerce Program', desc: 'মানবিক বিভাগের নিয়মিত লাইভ ক্লাস ও স্মার্ট নোট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'college', group: 'HSC Business Studies', groupBn: 'HSC ব্যবসায় শিক্ষা', title: 'HSC Business Studies Program', desc: 'ব্যবসায় শিক্ষা বিভাগের সকল বিষয়ের একাডেমিক প্রোগ্রাম।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Batch', desc: 'MBBS ও ডেন্টাল ভর্তি পরীক্ষার পূর্ণাঙ্গ ক্লাস ও মক টেস্ট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'admission', group: 'Engineering (BUET/CKRUET)', groupBn: 'ইঞ্জিনিয়ারিং (BUET/CKRUET)', title: 'Engineering Admission Batch', desc: 'BUET ও প্রকৌশল বিশ্ববিদ্যালয়ের প্রস্তুতিমূলক লাইভ ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'admission', group: "Varsity 'A' Unit & GST", groupBn: "ভার্সিটি 'ক' ইউনিট ও গুচ্ছ", title: 'Varsity Admission Batch', desc: 'সকল পাবলিক বিশ্ববিদ্যালয়ের ভর্তি প্রস্তুতি ও প্র্যাকটিস।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://shikho.com' },
+          { category: 'free_practice', group: 'Free Demo & Smart Notes', groupBn: 'ফ্রি ডেমো ও স্মার্ট নোট', title: 'Shikho Free Animated Demo Classes & Smart Notes', desc: 'অ্যানিমেটেড ট্রায়াল ভিডিও লেসন এবং ফ্রি স্মার্ট নোট।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://shikho.com' }
+        ]
+      },
+      {
+        id: 'acs',
+        name: 'ACS (Apars Classroom)',
+        bnName: 'অপারস ক্লাসরুম',
+        tagline: 'HSC বিজ্ঞান ও বুয়েট/মেডিকেল/ঢাবি এডমিশন স্পেশালিস্ট',
+        url: 'https://aparsclassroom.com',
+        domain: 'aparsclassroom.com',
+        shortCode: 'ACS',
+        brandBg: '#2563EB',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'ACS Future School Class 6-10', desc: 'ষষ্ঠ থেকে দশম শ্রেণির লাইভ ক্লাস ও মেন্টর সাপোর্ট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://acsfutureschool.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Physics Cycle 1-4', desc: 'পদার্থবিজ্ঞান ১ম ও ২য় পত্রের বেসিক থেকে এডমিশন লেভেল ক্লাস।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Higher Math Cycle 1-4', desc: 'উচ্চতর গণিতের অধ্যায়ভিত্তিক পূর্ণাঙ্গ সমাধান ও প্র্যাকটিস শিট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Chemistry Cycle 1-4', desc: 'রসায়ন ১ম ও ২য় পত্রের কনসেপ্ট ও রিয়্যাকশনভিত্তিক সহজ ব্যাখ্যা।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Biology Cycle', desc: 'জীববিজ্ঞানের চিত্র ও কনসেপ্টভিত্তিক পূর্ণাঙ্গ একাডেমিক ক্লাস।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' },
+          { category: 'college', group: 'HSC Common (Bangla, English, ICT)', groupBn: 'HSC আবশ্যিক (BEI)', title: 'HSC EBI Batch', desc: 'সকল বিভাগের জন্য আবশ্যিক ৩টি বিষয়ের (English, Bangla, ICT) পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' },
+          { category: 'admission', group: 'Engineering (BUET/CKRUET)', groupBn: 'ইঞ্জিনিয়ারিং (BUET/CKRUET)', title: 'Engineering Admission Batch (BUET/CKRUET)', desc: 'বুয়েট ও প্রকৌশল বিশ্ববিদ্যালয়ের লিখিত ও MCQ প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' },
+          { category: 'admission', group: "Varsity 'A' Unit & GST", groupBn: "ভার্সিটি 'ক' ইউনিট ও গুচ্ছ", title: 'Varsity + GST Special Batch', desc: 'ঢাবি, জাবি, রাবি, চবি ও গুচ্ছ ভর্তি পরীক্ষার পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Batch', desc: 'মেডিকেল ও ডেন্টাল ভর্তি পরীক্ষার স্পেশাল গাইডলাইন ও ক্লাস।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' },
+          { category: 'admission', group: "Varsity 'A' Unit & GST", groupBn: "ভার্সিটি 'ক' ইউনিট ও গুচ্ছ", title: 'Achieve Offline Exam Batch', desc: 'দেশব্যাপী অফলাইন পরীক্ষা ও মূল্যায়ন ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://aparsclassroom.com' }
+        ]
+      },
+      {
+        id: 'hulkenstein',
+        name: 'HulkENSTEIN',
+        bnName: 'হাল্কেনস্টাইন',
+        tagline: 'HSC একাডেমিক শর্টকাট, এডমিশন প্রিপারেশন ও প্রশ্নব্যাংক স্পেশালিস্ট',
+        url: 'https://hulkenstein.com',
+        domain: 'hulkenstein.com',
+        shortCode: 'HS',
+        brandBg: '#0EA5E9',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Science Academic & Revision Courses', desc: 'SSC বিজ্ঞান বিভাগের একাডেমিক, শর্টকাট ও রিভিশন কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://hulkenstein.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Physics, Chemistry, Math & Biology Academic + Shortcut Courses', desc: 'HSC বিজ্ঞানের চারটি মূল বিষয়ের বেসিক ও শর্টকাট টেকনিক কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://hulkenstein.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Test Paper Solving Batch', desc: 'বোর্ড পরীক্ষার আগে টেস্ট পেপার সমাধান ও চূড়ান্ত প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://hulkenstein.com' },
+          { category: 'admission', group: 'Engineering (BUET/CKRUET)', groupBn: 'ইঞ্জিনিয়ারিং (BUET/CKRUET)', title: 'Engineering Admission Prep & Q-Bank', desc: 'ইঞ্জিনিয়ারিং এডমিশনের প্রশ্নব্যাংক সমাধান ও পূর্ণাঙ্গ প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://hulkenstein.com' },
+          { category: 'admission', group: "Varsity 'A' Unit & GST", groupBn: "ভার্সিটি 'ক' ইউনিট ও গুচ্ছ", title: "Varsity 'A' Unit & GST Special Batch", desc: 'ঢাকা বিশ্ববিদ্যালয় ও গুচ্ছ ভর্তি পরীক্ষার স্পেশাল ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://hulkenstein.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Prep Batch', desc: 'মেডিকেল ভর্তি পরীক্ষার টপিকভিত্তিক ক্লাস ও প্র্যাকটিস।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://hulkenstein.com' },
+          { category: 'free_practice', group: 'Guidelines & Study Blogs', groupBn: 'গাইডলাইন ও স্টাডি ব্লগ', title: 'HulkENSTEIN Free Guidelines & Study Blogs', desc: 'বিনামূল্যে পড়াশোনার গাইডলাইন, রুটিন ও স্টাডি ব্লগ।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://hulkenstein.com' }
+        ]
+      },
+      {
+        id: 'medico',
+        name: 'Medico',
+        bnName: 'মেডিকো',
+        tagline: 'মেডিকেল ও ডেন্টাল ভর্তি প্রস্তুতি ও বায়োলজি ফাউন্ডেশন',
+        url: 'https://medico.com.bd',
+        domain: 'medico.com.bd',
+        shortCode: 'মেডিকো',
+        brandBg: '#EF4444',
+        tags: ['কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Biology Academic & Medical Foundation Batch', desc: 'HSC বায়োলজি একাডেমিক প্রস্তুতি ও মেডিকেল ফাউন্ডেশন ক্লাস।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://medico.com.bd' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical & Dental Admission Full Course', desc: 'MBBS ও ডেন্টাল ভর্তি পরীক্ষার পূর্ণাঙ্গ ক্লাস ও গাইডলাইন।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://medico.com.bd' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medico Offline/Online Exam Batch & Model Test', desc: 'নিয়মিত অনলাইন ও অফলাইন পরীক্ষা এবং পূর্ণাঙ্গ মডেল টেস্ট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://medico.com.bd' },
+          { category: 'free_practice', group: 'Guidelines & Sample Questions', groupBn: 'গাইডলাইন ও নমুনা প্রশ্ন', title: 'Medico Free Medical Admission Guideline & Sample Questions', desc: 'মেডিকেল ভর্তি পরীক্ষার ফ্রি গাইডলাইন ও নমুনা প্রশ্নপত্র।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://medico.com.bd' }
+        ]
+      },
+      {
+        id: 'bob',
+        name: 'Battle of Biology',
+        bnName: 'ব্যাটেল অব বায়োলজি',
+        tagline: 'বায়োলজি একাডেমিক ও মেডিকেল এডমিশন স্পেশালিস্ট',
+        url: 'https://www.google.com/search?q=Battle+of+Biology+Bangladesh',
+        domain: 'google.com',
+        useMonogramOnly: true,
+        shortCode: 'BoB',
+        brandBg: '#15803D',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Biology Special Course', desc: 'নবম ও দশম শ্রেণির জীববিজ্ঞানের সহজ ও চিত্রভিত্তিক স্পেশাল কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://www.google.com/search?q=Battle+of+Biology+Bangladesh' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Biology 1st & 2nd Paper Full Academic Cycle', desc: 'HSC জীববিজ্ঞান ১ম ও ২য় পত্রের পূর্ণাঙ্গ একাডেমিক সাইকেল।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://www.google.com/search?q=Battle+of+Biology+Bangladesh' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical & Dental Biology Masterclass & Exam Batch', desc: 'মেডিকেল ও ডেন্টাল ভর্তি পরীক্ষার বায়োলজি মাস্টারক্লাস ও এক্সাম ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://www.google.com/search?q=Battle+of+Biology+Bangladesh' },
+          { category: 'free_practice', group: 'Practice Notes & Quizzes', groupBn: 'প্র্যাকটিস নোট ও কুইজ', title: 'Battle of Biology Free Practice Notes & Quizzes', desc: 'বিনামূল্যে বায়োলজি প্র্যাকটিস নোট ও কুইজ।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://www.google.com/search?q=Battle+of+Biology+Bangladesh' }
+        ]
+      },
+      {
+        id: 'bondipathshala',
+        name: 'Bondi Pathshala',
+        bnName: 'বন্দি পাঠশালা',
+        tagline: 'বিজ্ঞান বিভাগের শিক্ষার্থীদের জনপ্রিয় লাইভ ক্লাস ও এডমিশন প্ল্যাটফর্ম',
+        url: 'https://bondipathshala.com.bd',
+        domain: 'bondipathshala.com.bd',
+        shortCode: 'BP',
+        brandBg: '#F97316',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Science Full Academic & Revision Course', desc: 'SSC বিজ্ঞান বিভাগের পূর্ণাঙ্গ একাডেমিক ও রিভিশন কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://bondipathshala.com.bd' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science (Physics, Chemistry, Math, Biology) Academic Batch', desc: 'পদার্থ, রসায়ন, গণিত ও জীববিজ্ঞানের লাইভ একাডেমিক ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://bondipathshala.com.bd' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Last Moment Preparation', desc: 'বোর্ড পরীক্ষার আগে শেষ মুহূর্তের দ্রুত প্রস্তুতিমূলক কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://bondipathshala.com.bd' },
+          { category: 'admission', group: 'Engineering (BUET/CKRUET)', groupBn: 'ইঞ্জিনিয়ারিং (BUET/CKRUET)', title: "Varsity 'A' Unit & Engineering Admission Course", desc: 'ভার্সিটি ও ইঞ্জিনিয়ারিং ভর্তি পরীক্ষার পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://bondipathshala.com.bd' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Course', desc: 'মেডিকেল ভর্তি পরীক্ষার স্পেশাল প্রস্তুতি কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://bondipathshala.com.bd' },
+          { category: 'free_practice', group: 'Free Class Archive', groupBn: 'ফ্রি ক্লাস আর্কাইভ', title: 'Bondi Pathshala Free Class Archive & Exam Prep', desc: 'ফ্রি ক্লাস আর্কাইভ ও পরীক্ষার প্রস্তুতির রিসোর্স।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://bondipathshala.com.bd' }
+        ]
+      },
+      {
+        id: 'udvash',
+        name: 'Udvash-Unmesh-Uttoron',
+        bnName: 'উদ্ভাস-উন্মেষ-উত্তরণ',
+        tagline: 'অফলাইন ও অনলাইন কোচিং এবং নিয়মিত মডেল টেস্টের বিশ্বস্ত প্রতিষ্ঠান',
+        url: 'https://udvash-unmesh.com',
+        domain: 'udvash-unmesh.com',
+        shortCode: 'U-U',
+        brandBg: '#DC2626',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-10 Academic & SSC Full Course', desc: 'প্রিন্টেড বই ও সাপ্তাহিক পরীক্ষাসহ অনলাইন ও অফলাইন একাডেমিক প্রোগ্রাম।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://udvash-unmesh.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science Academic & Model Test', desc: 'প্যারালাল টেক্সট বই, লাইভ ক্লাস ও নিয়মিত ডেইলি এক্সাম।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://udvash-unmesh.com' },
+          { category: 'admission', group: 'Engineering (BUET/CKRUET)', groupBn: 'ইঞ্জিনিয়ারিং (BUET/CKRUET)', title: 'Engineering Admission Program (BUET/CKRUET)', desc: 'কনসেপ্ট বুক, প্রশ্নব্যাংক, লাইভ ক্লাস ও মডেল টেস্ট।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://udvash-unmesh.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Program (Unmesh)', desc: 'দাগানো বই, বায়োলজি/কেমিস্ট্রি ক্লাস ও ডেইলি/উইকলি এক্সাম।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://udvash-unmesh.com' },
+          { category: 'admission', group: "Varsity 'A' Unit & GST", groupBn: "ভার্সিটি 'ক' ইউনিট ও গুচ্ছ", title: "Varsity 'Ka' Unit Admission", desc: 'পাবলিক বিশ্ববিদ্যালয়ের বিজ্ঞান ইউনিটের পূর্ণাঙ্গ প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://udvash-unmesh.com' },
+          { category: 'free_practice', group: 'Question Bank & Masterclasses', groupBn: 'প্রশ্নব্যাংক ও মাস্টারক্লাস', title: 'Udvash Free Masterclasses & Sample Question Bank', desc: 'ফ্রি মাস্টারক্লাস ও নমুনা প্রশ্নব্যাংক ডাউনলোড সুবিধা।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://udvash-unmesh.com' }
+        ]
+      },
+      {
+        id: 'roots',
+        name: 'ROOTs Edu',
+        bnName: 'রুটস এডু',
+        tagline: 'HSC ও এডমিশন প্র্যাকটিস ও অ্যাপ-ভিত্তিক এক্সাম সিস্টেম',
+        url: 'https://rootsedulive.com',
+        domain: 'rootsedulive.com',
+        shortCode: 'ROOTs',
+        brandBg: '#059669',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Science Academic & Revision', desc: 'SSC বিজ্ঞান বিভাগের লাইভ ক্লাস ও অ্যাপ-ভিত্তিক এক্সাম।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://rootsedulive.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science & Business Studies Batch', desc: 'ইঞ্জিনিয়ারিং/মেডিকেল ফাউন্ডেশনসহ সকল বিজ্ঞান বিষয়ের কোর্স।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://rootsedulive.com' },
+          { category: 'admission', group: 'Engineering (BUET/CKRUET)', groupBn: 'ইঞ্জিনিয়ারিং (BUET/CKRUET)', title: 'Engineering, Medical & Varsity Admission Course', desc: 'বুয়েট, মেডিকেল ও ভার্সিটি এডমিশনের পূর্ণাঙ্গ প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://rootsedulive.com' },
+          { category: 'free_practice', group: 'App Trial & Question Bank', groupBn: 'অ্যাপ ট্রায়াল ও প্রশ্নব্যাংক', title: 'ROOTs Free App Trial & Question Bank', desc: 'ফ্রি ট্রায়াল ক্লাস এবং প্রশ্নব্যাংক অনুশীলন।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://rootsedulive.com' }
+        ]
+      },
+      {
+        id: 'chorcha',
+        name: 'Chorcha',
+        bnName: 'চর্চা',
+        tagline: 'আনলিমিটেড MCQ প্র্যাকটিস, বিগত প্রশ্নব্যাংক ও লাইভ মক টেস্ট',
+        url: 'https://chorcha.net',
+        domain: 'chorcha.net',
+        shortCode: 'চর্চা',
+        brandBg: '#16A34A',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 9-10 (Science)', groupBn: 'ক্লাস ৯-১০ (বিজ্ঞান)', title: 'SSC Question Bank & Unlimited MCQ Practice', desc: 'বিগত বছরের SSC বোর্ড প্রশ্ন ও অধ্যায়ভিত্তিক দ্রুত MCQ প্র্যাকটিস।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://chorcha.net' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science/Arts/Commerce Past Papers & Live Exams', desc: 'HSC সকল বিভাগের প্রশ্নব্যাংক সমাধান ও লাইভ মডেল টেস্ট।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://chorcha.net' },
+          { category: 'admission', group: "Varsity 'A' Unit & GST", groupBn: "ভার্সিটি 'ক' ইউনিট ও গুচ্ছ", title: 'Medical, Engineering & Varsity Previous Year Question Bank', desc: 'মেডিকেল, ইঞ্জিনিয়ারিং ও ভার্সিটির বিগত প্রশ্ন ও লাইভ এক্সাম।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://chorcha.net' }
+        ]
+      },
+      {
+        id: 'retina',
+        name: 'Retina',
+        bnName: 'রেটিনা',
+        tagline: 'মেডিকেল ও ডেন্টাল ভর্তি কোচিংয়ের সুপরিচিত প্রতিষ্ঠান',
+        url: 'https://retina.com.bd',
+        domain: 'retina.com.bd',
+        shortCode: 'রেটিনা',
+        brandBg: '#BE123C',
+        tags: ['এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical & Dental Admission Coaching Program', desc: 'মেডিকেল ও ডেন্টাল ভর্তি পরীক্ষার পূর্ণাঙ্গ কোচিং প্রোগ্রাম।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://retina.com.bd' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Retina Special Exam & Model Test Batch', desc: 'মেডিকেল ভর্তি পরীক্ষার বিশেষ মডেল টেস্ট ও মূল্যায়ন ব্যাচ।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://retina.com.bd' },
+          { category: 'free_practice', group: 'Admission Info & Quiz', groupBn: 'এডমিশন তথ্য ও কুইজ', title: 'Retina Free Medical Admission Info & Sample Quiz', desc: 'মেডিকেল ভর্তি তথ্য ও ফ্রি স্যাম্পল কুইজ।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://retina.com.bd' }
+        ]
+      },
+      {
+        id: 'edutune',
+        name: 'Edutune',
+        bnName: 'এডুটিউন',
+        tagline: 'স্কুল ও কলেজের শিক্ষার্থীদের জন্য ইন্টারঅ্যাক্টিভ একাডেমিক কোর্স',
+        url: 'https://edutune.com',
+        domain: 'edutune.com',
+        shortCode: 'ET',
+        brandBg: '#6366F1',
+        tags: ['স্কুল', 'কলেজ'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-10 Interactive Academic Courses', desc: 'ষষ্ঠ থেকে দশম শ্রেণির ইন্টারঅ্যাক্টিভ একাডেমিক ভিডিও ও প্র্যাকটিস।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://edutune.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Academic & Model Test Prep', desc: 'HSC শিক্ষার্থীদের জন্য একাডেমিক ও মডেল টেস্ট প্রস্তুতি।', type: 'paid', feeLabel: 'পেইড কোর্স', url: 'https://edutune.com' }
+        ]
+      },
+      {
+        id: 'muktopaath',
+        name: 'Muktopaath',
+        bnName: 'মুক্তপাঠ',
+        tagline: 'বাংলাদেশ সরকারের তৈরি উন্মুক্ত ও সম্পূর্ণ ফ্রি ই-লার্নিং প্ল্যাটফর্ম',
+        url: 'https://muktopaath.gov.bd',
+        domain: 'muktopaath.gov.bd',
+        shortCode: 'মুক্তপাঠ',
+        brandBg: '#0D9488',
+        tags: ['ফ্রি', 'স্কিল'],
+        courses: [
+          { category: 'free_practice', group: 'Skill & Free Courses', groupBn: 'স্কিল ও ফ্রি কোর্স', title: 'Govt e-Learning Academic & ICT Skill Courses', desc: 'শিক্ষার্থীদের জন্য একাডেমিক ও তথ্যপ্রযুক্তি বিষয়ক সরকারি ফ্রি কোর্স।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://muktopaath.gov.bd' },
+          { category: 'free_practice', group: 'Skill & Free Courses', groupBn: 'স্কিল ও ফ্রি কোর্স', title: 'Teacher Training & Career Courses', desc: 'শিক্ষক প্রশিক্ষণ ও ক্যারিয়ার উন্নয়নের সার্টিফিকেটসহ ফ্রি কোর্স।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://muktopaath.gov.bd' }
+        ]
+      },
+      {
+        id: 'satt_sohopathi',
+        name: 'Satt Academy & Sohopathi',
+        bnName: 'স্যাট একাডেমি ও সহপাঠী',
+        tagline: 'ক্লাস ৬-১২ বোর্ড প্রশ্নব্যাংক, সৃজনশীল ও MCQ সমাধানের ফ্রি সংগ্রহশালা',
+        url: 'https://sattacademy.com',
+        domain: 'sattacademy.com',
+        shortCode: 'SATT',
+        brandBg: '#D97706',
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-12 Board Question Solutions, Creative & MCQ Bank', desc: 'ষষ্ঠ থেকে দ্বাদশ শ্রেণির বোর্ড প্রশ্ন ও ব্যাখ্যাসহ MCQ সমাধান।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://sattacademy.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Board Creative & MCQ Archive', desc: 'HSC সকল বিভাগের বিগত বছরের সৃজনশীল ও MCQ প্রশ্ন সমাধান।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://sattacademy.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Free Varsity & Medical MCQ Archive', desc: 'ভার্সিটি ও মেডিকেল ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন আর্কাইভ।', type: 'free', feeLabel: 'ফ্রি রিসোর্স', url: 'https://sattacademy.com' }
+        ]
+      }
+    ];
+
+    // =====================================================
+    // Application State
+    // =====================================================
+    const state = {
+      step: 0,           // 0 = Platform, 1 = Category, 2 = Group, 3 = Courses
+      platformId: null,
+      categoryId: null,
+      groupKey: null,
+      searchQuery: '',
+      filter: 'all'      // 'all' | 'free' | 'paid'
+    };
+
+    // =====================================================
+    // Utility Helpers
+    // =====================================================
+    function toBnDigits(num) {
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, d => bn[d]);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function swapImageWithFallback(imgEl) {
+      if (!imgEl || !imgEl.parentElement) return;
+      imgEl.style.display = 'none';
+      const fallback = imgEl.nextElementSibling;
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
+
+    function renderPlatformLogo(plat, sizeClass = 'w-12 h-12', imgPadClass = 'p-1.5', textClass = 'text-[10px]') {
+      if (plat.useMonogramOnly) {
+        return `
+          <div class="${sizeClass} rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center shrink-0 text-white font-bold ${textClass} leading-none text-center px-1 select-none" style="background-color: ${escapeHtml(plat.brandBg)};">
+            ${escapeHtml(plat.shortCode)}
+          </div>
+        `;
+      }
+      const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(plat.domain)}&sz=128`;
+      return `
+        <div class="${sizeClass} rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center overflow-hidden shrink-0 relative">
+          <img
+            src="${faviconUrl}"
+            alt="${escapeHtml(plat.name)}"
+            class="platform-logo-img w-full h-full object-contain ${imgPadClass}"
+            loading="lazy"
+          />
+          <span class="hidden absolute inset-0 items-center justify-center text-white font-bold ${textClass} leading-none text-center px-0.5 select-none" style="background-color: ${escapeHtml(plat.brandBg)};">
+            ${escapeHtml(plat.shortCode)}
+          </span>
+        </div>
+      `;
+    }
+
+    function bindLogoFallbacks(root = document) {
+      const imgs = root.querySelectorAll('img.platform-logo-img');
+      imgs.forEach(img => {
+        if (img.dataset.bound === '1') return;
+        img.dataset.bound = '1';
+        img.addEventListener('error', () => swapImageWithFallback(img));
+        if (img.complete && img.naturalWidth === 0) {
+          swapImageWithFallback(img);
+        }
+      });
+    }
+
+    function getCategoryIcon(iconType) {
+      const icons = {
+        school: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z"/></svg>`,
+        college: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`,
+        admission: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+        practice: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+      };
+      return icons[iconType] || icons.school;
+    }
+
+    function matchesFilter(course) {
+      if (state.filter === 'all') return true;
+      return course.type === state.filter;
+    }
+
+    // =====================================================
+    // Theme Management
+    // =====================================================
+    function initTheme() {
+      const saved = localStorage.getItem('fcr_theme');
+      const html = document.documentElement;
+      if (saved === 'dark') {
+        html.classList.add('dark');
+        html.classList.remove('light');
+      } else {
+        html.classList.add('light');
+        html.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      html.classList.toggle('light', !isDark);
+      localStorage.setItem('fcr_theme', isDark ? 'dark' : 'light');
+    }
+
+    // =====================================================
+    // Navigation & Filter Actions
+    // =====================================================
+    function navigateToHome() {
+      state.step = 0;
+      state.platformId = null;
+      state.categoryId = null;
+      state.groupKey = null;
+      state.searchQuery = '';
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function goBack() {
+      if (state.searchQuery.trim()) {
+        clearSearch();
+        return;
+      }
+      if (state.step === 3) {
+        state.step = 2;
+        state.groupKey = null;
+      } else if (state.step === 2) {
+        state.step = 1;
+        state.categoryId = null;
+      } else if (state.step === 1) {
+        state.step = 0;
+        state.platformId = null;
+      }
+      render();
+    }
+
+    function selectPlatform(platformId) {
+      state.platformId = platformId;
+      state.categoryId = null;
+      state.groupKey = null;
+      state.step = 1;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectCategory(categoryId) {
+      state.categoryId = categoryId;
+      state.groupKey = null;
+      state.step = 2;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectGroup(groupKey) {
+      state.groupKey = groupKey;
+      state.step = 3;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val || '';
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery.trim());
+      render();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function setFilter(filterVal) {
+      state.filter = filterVal;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filterVal;
+        btn.className = active
+          ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+          : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+      render();
+    }
+
+    function resetAll() {
+      setFilter('all');
+      navigateToHome();
+    }
+
+    // =====================================================
+    // Render Quick Stats Bar
+    // =====================================================
+    function renderStatsBar() {
+      const totalPlatforms = EDTECH_DATA.length;
+      let totalCourses = 0;
+      let freeCount = 0;
+      let paidCount = 0;
+
+      EDTECH_DATA.forEach(p => {
+        totalCourses += p.courses.length;
+        p.courses.forEach(c => {
+          if (c.type === 'free') freeCount += 1;
+          else paidCount += 1;
+        });
+      });
+
+      document.getElementById('statsBar').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs text-slate-500 dark:text-slate-400">মোট প্ল্যাটফর্ম</p>
+          <p class="text-xl font-bold text-slate-900 dark:text-white">${toBnDigits(totalPlatforms)}টি</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs text-slate-500 dark:text-slate-400">মোট কোর্স</p>
+          <p class="text-xl font-bold text-slate-900 dark:text-white">${toBnDigits(totalCourses)}টি</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/60 shadow-sm">
+          <p class="text-xs text-emerald-600 dark:text-emerald-400">ফ্রি কোর্স</p>
+          <p class="text-xl font-bold text-emerald-700 dark:text-emerald-300">${toBnDigits(freeCount)}টি</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/60 shadow-sm">
+          <p class="text-xs text-amber-600 dark:text-amber-400">পেইড কোর্স</p>
+          <p class="text-xl font-bold text-amber-700 dark:text-amber-300">${toBnDigits(paidCount)}টি</p>
+        </div>
+      `;
+    }
+
+    // =====================================================
+    // Render Breadcrumb
+    // =====================================================
+    function renderBreadcrumb() {
+      const bc = document.getElementById('breadcrumb');
+      const backBtn = document.getElementById('backBtn');
+
+      if (state.searchQuery.trim()) {
+        bc.innerHTML = `
+          <button type="button" onclick="clearSearch()" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">হোম</button>
+          <span class="text-slate-400">›</span>
+          <span class="text-emerald-600 dark:text-emerald-400 font-semibold">সার্চ ফলাফল: "${escapeHtml(state.searchQuery)}"</span>
+        `;
+        backBtn.classList.remove('hidden');
+        return;
+      }
+
+      const items = [
+        `<button type="button" onclick="navigateToHome()" class="${state.step === 0 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'hover:text-emerald-600 dark:hover:text-emerald-400'} transition-colors">প্ল্যাটফর্ম</button>`
+      ];
+
+      const platform = EDTECH_DATA.find(p => p.id === state.platformId);
+      if (platform && state.step >= 1) {
+        items.push(`<span class="text-slate-400">›</span>`);
+        items.push(`
+          <button type="button" onclick="selectPlatform('${platform.id}')" class="inline-flex items-center gap-1.5 ${state.step === 1 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'hover:text-emerald-600 dark:hover:text-emerald-400'} transition-colors">
+            ${renderPlatformLogo(platform, 'w-5 h-5', 'p-0.5', 'text-[6px]')}
+            <span>${escapeHtml(platform.name)}</span>
+          </button>
+        `);
+      }
+
+      if (state.categoryId && state.step >= 2) {
+        items.push(`<span class="text-slate-400">›</span>`);
+        items.push(`<button type="button" onclick="selectCategory('${state.categoryId}')" class="${state.step === 2 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'hover:text-emerald-600 dark:hover:text-emerald-400'} transition-colors">${escapeHtml(CATEGORY_META[state.categoryId].name)}</button>`);
+      }
+
+      if (state.groupKey && state.step >= 3 && platform) {
+        const sample = platform.courses.find(c => c.category === state.categoryId && c.group === state.groupKey);
+        items.push(`<span class="text-slate-400">›</span>`);
+        items.push(`<span class="text-emerald-600 dark:text-emerald-400 font-semibold">${escapeHtml(sample ? sample.groupBn : state.groupKey)}</span>`);
+      }
+
+      bc.innerHTML = items.join('');
+      backBtn.classList.toggle('hidden', state.step === 0);
+      bindLogoFallbacks(bc);
+    }
+
+    // =====================================================
+    // Render Course Card
+    // =====================================================
+    function renderCourseCard(course, metaText, platform) {
+      const isPaid = course.type === 'paid';
+      const badgeClass = isPaid
+        ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
+        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      const btnClass = isPaid
+        ? 'bg-amber-500 hover:bg-amber-600 text-white'
+        : 'bg-emerald-600 hover:bg-emerald-700 text-white';
+
+      const platformBadge = platform
+        ? `<div class="flex items-center gap-2 mb-2.5">
+             ${renderPlatformLogo(platform, 'w-6 h-6', 'p-0.5', 'text-[7px]')}
+             <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 leading-tight">${escapeHtml(metaText || platform.name)}</span>
+           </div>`
+        : '';
+
+      return `
+        <div class="card-hover flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm hover:shadow-md">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeClass}">
+                ${escapeHtml(course.feeLabel)}
+              </span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">
+                ${isPaid ? 'পেইড' : 'ফ্রি'}
+              </span>
+            </div>
+            ${platformBadge}
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 leading-snug">${escapeHtml(course.title)}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">${escapeHtml(course.desc)}</p>
+          </div>
+          <a href="${escapeHtml(course.url)}" target="_blank" rel="noopener noreferrer"
+             class="w-full py-2.5 px-4 rounded-xl text-center text-sm font-semibold ${btnClass} transition-colors flex items-center justify-center gap-1.5">
+            <span>কোর্সে যান / ভিজিট করুন</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      `;
+    }
+
+    // =====================================================
+    // Main Render
+    // =====================================================
+    function render() {
+      renderBreadcrumb();
+
+      const header = document.getElementById('sectionHeader');
+      const grid = document.getElementById('contentGrid');
+      const empty = document.getElementById('emptyState');
+
+      grid.classList.remove('fade-in');
+      void grid.offsetWidth;
+      grid.classList.add('fade-in');
+
+      // Global Search Mode
+      const q = state.searchQuery.trim().toLowerCase();
+      if (q) {
+        const results = [];
+        EDTECH_DATA.forEach(plat => {
+          plat.courses.forEach(course => {
+            if (!matchesFilter(course)) return;
+            const hay = `${plat.name} ${plat.bnName} ${course.category} ${CATEGORY_META[course.category].name} ${course.group} ${course.groupBn} ${course.title} ${course.desc} ${course.feeLabel}`.toLowerCase();
+            if (hay.includes(q)) {
+              results.push({ course, plat, meta: `${plat.name} • ${CATEGORY_META[course.category].name} • ${course.groupBn}` });
+            }
+          });
+        });
+
+        header.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">সার্চ ফলাফল (${toBnDigits(results.length)}টি কোর্স)</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">সরাসরি বাটনে ক্লিক করে অফিসিয়াল ওয়েবসাইটে প্রবেশ করুন।</p>
+        `;
+
+        if (results.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = results.map(r => renderCourseCard(r.course, r.meta, r.plat)).join('');
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      // Step 1: Platform Selection
+      if (state.step === 0) {
+        header.innerHTML = `
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 mb-2">ধাপ ১ / ৪</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">প্ল্যাটফর্ম নির্বাচন করুন</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">যেকোনো EdTech প্ল্যাটফর্মে ক্লিক করলে তার ভেতরের সকল কোর্স ক্রমানুসারে দেখতে পাবেন।</p>
+        `;
+
+        const cards = EDTECH_DATA.map(plat => {
+          const filteredCount = plat.courses.filter(matchesFilter).length;
+          if (state.filter !== 'all' && filteredCount === 0) return '';
+          const tagsHtml = plat.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(t)}</span>`).join('');
+          return `
+            <button type="button" onclick="selectPlatform('${plat.id}')" class="card-hover text-left flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm hover:shadow-md focus:outline-none">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  ${renderPlatformLogo(plat, 'w-12 h-12', 'p-1.5', 'text-[11px]')}
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                    ${toBnDigits(filteredCount)}টি কোর্স
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(plat.name)}</h3>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">${escapeHtml(plat.bnName)}</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">${escapeHtml(plat.tagline)}</p>
+                <div class="flex flex-wrap gap-1.5 mb-4">${tagsHtml}</div>
+              </div>
+              <div class="flex items-center justify-between text-sm font-semibold text-emerald-600 dark:text-emerald-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <span>ক্যাটাগরি দেখুন</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </button>
+          `;
+        }).filter(Boolean);
+
+        if (cards.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          grid.innerHTML = cards.join('');
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      const platform = EDTECH_DATA.find(p => p.id === state.platformId);
+
+      // Step 2: Category Selection
+      if (state.step === 1 && platform) {
+        header.innerHTML = `
+          <div class="flex items-center gap-3.5 mb-2">
+            ${renderPlatformLogo(platform, 'w-12 h-12', 'p-1.5', 'text-[11px]')}
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 mb-1">ধাপ ২ / ৪</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">${escapeHtml(platform.name)} — ক্যাটাগরি নির্বাচন করুন</h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">আপনি কোন পর্যায়ের কোর্স খুঁজছেন?</p>
+        `;
+
+        const catKeys = ['school', 'college', 'admission', 'free_practice'];
+        const cards = catKeys.map(catId => {
+          const catCourses = platform.courses.filter(c => c.category === catId && matchesFilter(c));
+          if (catCourses.length === 0) return '';
+          const meta = CATEGORY_META[catId];
+          return `
+            <button type="button" onclick="selectCategory('${catId}')" class="card-hover text-left flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm hover:shadow-md focus:outline-none">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    ${getCategoryIcon(meta.icon)}
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    ${toBnDigits(catCourses.length)}টি কোর্স
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1.5">${escapeHtml(meta.name)}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">${escapeHtml(meta.desc)}</p>
+              </div>
+              <div class="flex items-center justify-between text-sm font-semibold text-emerald-600 dark:text-emerald-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <span>ক্লাস/বিভাগ দেখুন</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </button>
+          `;
+        }).filter(Boolean);
+
+        if (cards.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          grid.innerHTML = cards.join('');
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      // Step 3: Class / Group / Target Selection
+      if (state.step === 2 && platform && state.categoryId) {
+        const catMeta = CATEGORY_META[state.categoryId];
+        header.innerHTML = `
+          <div class="flex items-center gap-3.5 mb-2">
+            ${renderPlatformLogo(platform, 'w-12 h-12', 'p-1.5', 'text-[11px]')}
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 mb-1">ধাপ ৩ / ৪</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">${escapeHtml(catMeta.name)} — ক্লাস / বিভাগ / টার্গেট</h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">আপনার নির্দিষ্ট শ্রেণি বা লক্ষ্য নির্বাচন করুন।</p>
+        `;
+
+        const groupMap = new Map();
+        platform.courses.forEach(c => {
+          if (c.category === state.categoryId && matchesFilter(c)) {
+            if (!groupMap.has(c.group)) {
+              groupMap.set(c.group, { key: c.group, nameBn: c.groupBn, count: 0 });
+            }
+            groupMap.get(c.group).count += 1;
+          }
+        });
+
+        const groups = Array.from(groupMap.values());
+        if (groups.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          grid.innerHTML = groups.map(grp => `
+            <button type="button" data-group="${escapeHtml(grp.key)}" class="group-card-btn card-hover text-left flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm hover:shadow-md focus:outline-none">
+              <div>
+                <div class="mb-3">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                    ${toBnDigits(grp.count)}টি চলমান কোর্স
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">${escapeHtml(grp.nameBn)}</h3>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">${escapeHtml(grp.key)}</p>
+              </div>
+              <div class="flex items-center justify-between text-sm font-semibold text-emerald-600 dark:text-emerald-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <span>কোর্সগুলো দেখুন</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </button>
+          `).join('');
+
+          grid.querySelectorAll('.group-card-btn').forEach(btn => {
+            btn.addEventListener('click', () => selectGroup(btn.dataset.group));
+          });
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      // Step 4: Active Course List
+      if (state.step === 3 && platform && state.categoryId && state.groupKey) {
+        const list = platform.courses.filter(
+          c => c.category === state.categoryId && c.group === state.groupKey && matchesFilter(c)
+        );
+        const groupLabel = list[0]?.groupBn || state.groupKey;
+
+        header.innerHTML = `
+          <div class="flex items-center gap-3.5 mb-2">
+            ${renderPlatformLogo(platform, 'w-12 h-12', 'p-1.5', 'text-[11px]')}
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 mb-1">ধাপ ৪ / ৪</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">${escapeHtml(groupLabel)} — চলমান কোর্সসমূহ</h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">${escapeHtml(platform.name)}-এর অফিসিয়াল ওয়েবসাইটে যেতে নিচের বাটনে ক্লিক করুন।</p>
+        `;
+
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          grid.innerHTML = list.map(c => renderCourseCard(c, `${platform.name} • ${groupLabel}`, platform)).join('');
+        }
+        bindLogoFallbacks(document);
+      }
+    }
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderStatsBar();
+      render();
+    });
+  </script>
+</body>
+</html>
