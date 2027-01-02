@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Class Resources — বাংলাদেশের সকল EdTech কোর্স একসাথে</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {"indigo": {"50": "#eef4ff", "100": "#dbe6ff", "200": "#bdd1ff", "300": "#90b2ff", "400": "#5c8aff", "500": "#3566f6", "600": "#2350e0", "700": "#1c3fb8", "800": "#1c3793", "900": "#1b3275", "950": "#111f4a"}, "violet": {"50": "#eef4ff", "100": "#dbe6ff", "200": "#bdd1ff", "300": "#90b2ff", "400": "#5c8aff", "500": "#3566f6", "600": "#2350e0", "700": "#1c3fb8", "800": "#1c3793", "900": "#1b3275", "950": "#111f4a"}, "purple": {"50": "#eef4ff", "100": "#dbe6ff", "200": "#bdd1ff", "300": "#90b2ff", "400": "#5c8aff", "500": "#3566f6", "600": "#2350e0", "700": "#1c3fb8", "800": "#1c3793", "900": "#1b3275", "950": "#111f4a"}, "slate": {"50": "#f6f8fc", "100": "#edf1f8", "200": "#dde4ef", "300": "#c3cddd", "400": "#8d99ae", "500": "#647087", "600": "#4a556b", "700": "#353f55", "800": "#1d2538", "900": "#111829", "950": "#090e1c"}},
+          fontFamily: {
+            bengali: ['"Hind Siliguri"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            elevated: '0 14px 35px -8px rgba(20, 35, 90, 0.16), 0 6px 14px -4px rgba(15, 23, 42, 0.08)',
+            glow: '0 0 32px -4px rgba(53, 102, 246, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glass Surface */
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .dark .glass-surface {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    /* Smooth Card Hover Lift */
+    .card-lift {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+    }
+
+    /* In-Place Fade Reveal */
+    .fade-in-up {
+      animation: fadeInUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shimmer Skeleton */
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      background-color: rgba(148, 163, 184, 0.18);
+    }
+    .dark .skeleton {
+      background-color: rgba(51, 65, 85, 0.5);
+    }
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: shimmer 1.25s infinite;
+    }
+    .dark .skeleton::after {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    /* Seamless Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 36s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Circular SVG Ring Progress */
+    .ring-circle {
+      transition: stroke-dashoffset 0.12s linear;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(53, 102, 246, 0.65); }
+  </style>
+<style>
+h1,h2,h3{letter-spacing:0;text-wrap:balance}
+button,a{-webkit-tap-highlight-color:transparent}
+button{transition:transform .15s ease,background-color .2s,border-color .2s,box-shadow .2s}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #3566f6;outline-offset:3px}
+.card-lift{border-radius:1.25rem}
+.card-lift:hover{box-shadow:0 18px 40px -18px rgba(20,35,90,.45);border-color:#5c8aff}
+#splashOverlay{overflow-y:auto}
+.ad-slot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0;padding:16px 18px;border-radius:16px;border:1px dashed #90b2ff;background:rgba(53,102,246,.07)}
+.ad-slot small{display:block;font-size:12px;opacity:.7}
+.ad-slot a{background:#2350e0;color:#fff;font-weight:700;padding:10px 18px;border-radius:10px}
+#splashOverlay .ad-slot{color:#fff;margin-bottom:0;text-align:left;background:rgba(255,255,255,.1)}
+#stickyAd{position:fixed;left:8px;right:8px;bottom:8px;z-index:40;max-width:640px;margin:0 auto;padding:10px 14px;flex-wrap:nowrap;background:#ffffff;color:#111829}
+.dark #stickyAd{background:#111829;color:#fff}
+#stickyAd button{padding:6px 10px;font-size:20px}
+body{padding-bottom:96px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#splashOverlay:not(.hidden)~#stickyAd{display:none}
+</style>
+<style id="premium-ui">
+:root{--ease:cubic-bezier(.22,1,.36,1);--line:rgba(30,50,100,.12);--card:#ffffff;--accent:#ff7a59;--shade:0 1px 2px rgba(20,35,80,.05),0 10px 28px -20px rgba(20,35,80,.35)}
+.dark{--line:rgba(170,190,255,.13);--card:#111829;--shade:0 1px 2px rgba(0,0,0,.4)}
+h1,h2,h3{font-family:'Anek Bangla','Hind Siliguri',sans-serif}
+::selection{background:var(--accent);color:#111829}
+.glass-surface,.dark .glass-surface,.card-lift,.dark .card-lift{background-color:var(--card);border-color:var(--line);box-shadow:var(--shade);backdrop-filter:none;-webkit-backdrop-filter:none}
+body>header.glass-surface{background-color:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#splashOverlay{background:#090e1c}
+#splashOverlay>div.absolute>div{display:none}
+#splashOverlay h1{background:none;color:#f6f8ff}
+#splashProgressBar,#stepLoaderBar{background:var(--accent);transition:width 60ms linear}
+.ring-circle{transition:stroke-dashoffset 60ms linear}
+#splashOverlay .w-14.h-14,body>header button .w-10.h-10{background:var(--accent);color:#111829;box-shadow:none}
+#splashOverlay .w-14 svg,body>header button .w-10 svg{color:#111829}
+#overviewSection>div:first-child{background:#0d1633;border:0;border-radius:24px;color:#f6f8ff}
+#overviewSection>div:first-child>.absolute{display:none}
+#overviewSection>div:first-child h2{color:#f6f8ff;font-size:clamp(1.75rem,5vw,3rem);line-height:1.3}
+#overviewSection>div:first-child h2 span{white-space:nowrap;background:linear-gradient(var(--accent),var(--accent)) 0 92%/100% .12em no-repeat;color:#ffab91}
+#overviewSection>div:first-child p{color:#c2ccE8}
+#overviewSection>div:first-child span.rounded-full.inline-flex{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);color:#f6f8ff}
+#overviewSection>div:first-child button{transform:none;box-shadow:none}
+#overviewSection>div:first-child button:nth-of-type(1){background:var(--accent);color:#111829}
+#overviewSection>div:first-child button:nth-of-type(2){background:transparent;border-color:rgba(255,255,255,.35);color:#f6f8ff}
+#overviewSection>div:first-child button:hover{filter:brightness(1.08)}
+#overviewSection>div:first-child button:nth-of-type(2):hover{background:rgba(255,255,255,.09)}
+#overviewSection button svg{transition:transform .25s var(--ease)}
+#overviewSection button:hover svg,.card-lift:hover>div:last-child svg{transform:translateX(4px)}
+#overviewStatsGrid>div,.card-lift{transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .2s}
+.card-lift>div:last-child svg{transition:transform .25s var(--ease)}
+@media(hover:hover){#overviewStatsGrid>div:hover,.card-lift:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 18px 34px -24px rgba(20,35,80,.5)}}
+.card-lift:active{transform:scale(.985)}
+#contentGrid{animation:none}
+#contentGrid>.card-lift{animation:rise .45s var(--ease) backwards}
+#contentGrid>:nth-child(2){animation-delay:50ms}#contentGrid>:nth-child(3){animation-delay:.1s}#contentGrid>:nth-child(4){animation-delay:.15s}#contentGrid>:nth-child(5){animation-delay:.2s}#contentGrid>:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.ad-slot{border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 9%,var(--card));border-radius:14px}
+#splashOverlay .ad-slot{background:rgba(255,255,255,.08)}
+#stickyAd{background:var(--card);color:inherit;box-shadow:0 12px 30px -12px rgba(0,0,0,.35)}
+.dark #stickyAd{background:var(--card);color:#edf1f8}
+body>header{top:8px;width:calc(100% - 16px);max-width:72rem;margin:8px auto 0;border:1px solid var(--line);border-radius:18px}
+@media(max-width:767px){body>header>div{flex-wrap:wrap;padding:10px 12px}body>header>div>div.relative{display:block;order:3;flex-basis:100%;max-width:none}#navSearchInput{font-size:16px;padding-top:10px;padding-bottom:10px}}
+div:has(>#platformMarquee){-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#scrollBar{position:fixed;top:0;left:0;height:2px;width:100%;z-index:45;transform-origin:0 50%;transform:scaleX(0);background:var(--accent)}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 relative">
+
+  <!-- ===================================================== -->
+  <!-- 1. INITIAL 10-SECOND WELCOME & AD-BLOCKER SPLASH      -->
+  <!-- ===================================================== -->
+  <div id="splashOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white transition-opacity duration-700">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-violet-500/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-lg w-full">
+      <!-- Normal Splash Content -->
+      <div id="splashNormalContent" class="text-center">
+        <div id="orbit" aria-hidden="true">
+          <div class="orb-ring r1"></div><div class="orb-ring r2"></div>
+          <svg class="core" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/>
+            <circle id="splashRingCircle" class="ring-circle" cx="50" cy="50" r="44" fill="none" stroke="url(#splashRingGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+            <defs><linearGradient id="splashRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c8aff"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs>
+          </svg>
+          <span id="splashPercent">০%</span>
+        </div>
+        <h1 id="splashTitle">সব ক্লাস, <em>এক জায়গায়</em></h1>
+        <p id="splashSub">আমরা একত্রিত করেছি সব প্লাটফর্মের ফ্রি এবং পেইড ব্যাচের ক্লাস একসাথে।</p>
+        <div id="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar"><div id="splashProgressBar"></div></div>
+        <p id="splashStatusText">কানেকশন ও ব্রাউজার পরিবেশ যাচাই করা হচ্ছে...</p>
+        <div id="tipBox"><span id="splashTipText">টিপস: প্রতিদিন একই সময়ে পড়ার রুটিন তৈরি করুন।</span></div>
+      </div>
+
+      <!-- Ad-Blocker Warning Card -->
+      <div id="adBlockWarning" class="hidden p-7 sm:p-9 rounded-3xl bg-slate-900/95 border border-rose-500/50 backdrop-blur-xl shadow-2xl text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-rose-400">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-extrabold text-rose-400 mb-2.5">অ্যাড-ব্লকার শনাক্ত হয়েছে!</h2>
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
+          দয়া করে আপনার ব্রাউজারের অ্যাড-ব্লকার (Ad-Blocker) বন্ধ করে পেজটি রিলোড করুন, নাহলে অ্যাপটি সামনে আগাবে না।
+        </p>
+        <button type="button" onclick="window.location.reload()" class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-bold text-sm sm:text-base shadow-lg transition-all">
+          পুনরায় চেক করুন / রিলোড
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- 2. STICKY TOP NAVBAR                                  -->
+  <!-- ===================================================== -->
+  <header class="sticky top-0 z-30 glass-surface border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="navigateToOverview()" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight text-slate-900 dark:text-white">Free Class Resources</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">বাংলাদেশের সকল EdTech কোর্স একসাথে</p>
+        </div>
+        <span class="sm:hidden text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Free Class Resources</span>
+      </button>
+
+      <!-- Compact Navbar Search -->
+      <div class="relative flex-1 max-w-md hidden md:block">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="navSearchInput"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="কোর্স, বিষয় বা প্ল্যাটফর্ম খুঁজুন..."
+          class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all"
+        />
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="enterDirectory()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+          প্ল্যাটফর্মসমূহ
+        </button>
+        <button type="button" id="savedNavBtn" onclick="openSavedCourses()" data-tip="সংরক্ষিত কোর্স" class="relative p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" aria-label="সংরক্ষিত কোর্স">
+          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span id="savedNavBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center leading-none">০</span>
+        </button>
+        <button type="button" id="themeToggle" onclick="toggleTheme()" data-tip="থিম পরিবর্তন" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" aria-label="থিম পরিবর্তন">
+          <svg class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================== -->
+  <!-- 3. MAIN WORKSPACE (min-h-[78vh] prevents scroll jump) -->
+  <!-- ===================================================== -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 min-h-[78vh]">
+
+    <!-- HOME / OVERVIEW SECTION -->
+    <section id="overviewSection" class="fade-in-up">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl glass-surface border border-slate-200/80 dark:border-slate-800/80 p-6 sm:p-10 mb-7 shadow-soft">
+        <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+        <div class="max-w-3xl relative z-10">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80 mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="heroPlatBadge">২৩টি</span> জনপ্রিয় প্ল্যাটফর্ম • আপডেটেড ডিরেক্টরি
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight text-slate-900 dark:text-white mb-3">
+            স্কুল, কলেজ ও এডমিশনের <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 dark:from-indigo-400 dark:via-violet-400 dark:to-emerald-400 bg-clip-text text-transparent">ফ্রি ও পেইড</span> সব কোর্স এক ঠিকানায়
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-7">
+            বাংলাদেশের শীর্ষ <span id="heroPlatCount">২৩টি</span> EdTech প্ল্যাটফর্মের চলমান ব্যাচ, একাডেমিক সাইকেল, প্রশ্নব্যাংক ও ফ্রি ক্লাস রিসোর্স এখন ৪টি সহজ ধাপে ব্রাউজ করুন।
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="enterDirectory()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm sm:text-base shadow-elevated transition-all transform hover:-translate-y-0.5">
+              <span>প্লাটফর্ম ও কোর্স দেখতে ক্লিক করুন</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+            <button type="button" onclick="enterDirectoryWithFilter('free')" class="inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 font-bold text-sm transition-colors">
+              শুধু ফ্রি রিসোর্স
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ad-slot " aria-label="বিজ্ঞাপন"><div><small>বিজ্ঞাপন</small><strong>আপনার জন্য স্পন্সরড অফার</strong></div><a href="https://uplcm.com/4/12614262" target="_blank" rel="sponsored nofollow noopener">অফার দেখুন</a></aside>
+<!-- Overview Stats Grid -->
+      <div id="overviewStatsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-7"></div>
+
+      <aside class="ad-slot " aria-label="বিজ্ঞাপন"><div><small>বিজ্ঞাপন</small><strong>আজকের বিশেষ অফার</strong></div><a href="https://uplcm.com/4/12614262" target="_blank" rel="sponsored nofollow noopener">অফার দেখুন</a></aside>
+<!-- Platforms Marquee -->
+      <div class="rounded-3xl glass-surface border border-slate-200/80 dark:border-slate-800/80 p-5 sm:p-6 shadow-soft overflow-hidden">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">অন্তর্ভুক্ত <span id="marqueePlatCount">২৩টি</span> প্ল্যাটফর্ম</h3>
+        </div>
+        <div class="overflow-hidden relative">
+          <div id="platformMarquee" class="marquee-track gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTORY SECTION (4-Step Serial Drill-Down + Search + In-Place Loader) -->
+    <section id="directorySection" class="hidden">
+      <!-- Directory Quick Stats Bar (Hidden on inner pages) -->
+      <aside class="ad-slot " aria-label="বিজ্ঞাপন"><div><small>বিজ্ঞাপন</small><strong>স্পন্সরড অফার</strong></div><a href="https://uplcm.com/4/12614262" target="_blank" rel="sponsored nofollow noopener">অফার দেখুন</a></aside>
+<div id="statsBar" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="mb-5 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div class="relative flex-1 max-w-2xl">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="সার্চ করুন: কোর্স, বিষয় বা প্ল্যাটফর্মের নাম"
+            class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all shadow-sm"
+          />
+          <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" aria-label="সার্চ মুছুন">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Paid / Free Filter Pills -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 self-start md:self-auto" role="group" aria-label="কোর্স ফিল্টার">
+          <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-sm">
+            সবগুলো
+          </button>
+          <button type="button" data-filter="free" onclick="setFilter('free')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            ফ্রি
+          </button>
+          <button type="button" data-filter="paid" onclick="setFilter('paid')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            পেইড
+          </button>
+          <button type="button" data-filter="saved" onclick="setFilter('saved')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1">
+            সংরক্ষিত <span id="savedFilterCount" class="text-[10px] px-1.5 py-0.2 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">০</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Breadcrumb & Back Bar -->
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 glass-surface border border-slate-200/80 dark:border-slate-800/80 rounded-2xl px-4 py-3 shadow-sm">
+        <nav id="breadcrumb" class="flex flex-wrap items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400" aria-label="ব্রেডক্রাম্ব"></nav>
+        <button type="button" id="backBtn" onclick="goBack()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          পিছনে যান
+        </button>
+      </div>
+
+      <!-- Section Header -->
+      <div id="sectionHeader" class="mb-5"></div>
+
+      <!-- IN-PLACE 10-SECOND STEP LOADER -->
+      <div id="stepLoaderPanel" class="hidden mb-6 p-5 sm:p-6 rounded-2xl glass-surface border border-indigo-200/80 dark:border-indigo-900/70 shadow-soft fade-in-up">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-indigo-500 animate-ping"></span>
+            <span id="stepLoaderStatus" class="text-sm font-bold text-slate-800 dark:text-slate-100">ডাটা ফেচ হচ্ছে...</span>
+          </div>
+          <span id="stepLoaderPercent" class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">০%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-3">
+          <div id="stepLoaderBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 transition-all duration-100 ease-linear"></div>
+        </div>
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-indigo-700 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/60 px-3.5 py-2.5 rounded-xl">
+          <span id="stepLoaderTip">টিপস: বিগত বছরের প্রশ্ন সমাধান করলে পরীক্ষার প্যাটার্ন সহজেই আয়ত্তে আসে।</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Grid Container -->
+      <div id="contentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 fade-in-up"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 px-4 glass-surface rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">কোনো কোর্স বা ফলাফল পাওয়া যায়নি</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">অন্য কোনো শব্দ দিয়ে সার্চ করুন অথবা ফিল্টার পরিবর্তন করে দেখুন।</p>
+        <button type="button" onclick="resetAll()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-colors">
+          সবগুলো দেখুন
+        </button>
+      </div>
+    </section>
+
+  <aside class="ad-slot " aria-label="বিজ্ঞাপন"><div><small>বিজ্ঞাপন</small><strong>আমাদের সাইট চালু রাখতে স্পন্সর দেখুন</strong></div><a href="https://uplcm.com/4/12614262" target="_blank" rel="sponsored nofollow noopener">অফার দেখুন</a></aside>
+</main>
+
+  <!-- Clean Minimal Footer -->
+  <footer class="relative z-10 mt-auto border-t border-slate-200/80 dark:border-slate-800/80 glass-surface py-5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>© Free Class Resources</p>
+    </div>
+  </footer>
+
+  <script>
+    // =====================================================
+    // Category Metadata
+    // =====================================================
+    const CATEGORY_META = {
+      school: {
+        name: 'স্কুল / SSC',
+        desc: 'ক্লাস ৫-৮ এবং ৯-১০ (বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)',
+        icon: 'school'
+      },
+      college: {
+        name: 'কলেজ / HSC',
+        desc: 'বিজ্ঞান, মানবিক, ব্যবসায় শিক্ষা ও আবশ্যিক (BEI)',
+        icon: 'college'
+      },
+      admission: {
+        name: 'এডমিশন',
+        desc: 'মেডিকেল, ইঞ্জিনিয়ারিং, ভার্সিটি ও গুচ্ছ ভর্তি প্রস্তুতি',
+        icon: 'admission'
+      },
+      free_practice: {
+        name: 'ফ্রি ও প্র্যাকটিস',
+        desc: 'ফ্রি নোট, ভিডিও লাইব্রেরি, প্রশ্নব্যাংক ও মডেল টেস্ট',
+        icon: 'practice'
+      }
+    };
+
+    // =====================================================
+    // Rotating Study Tips & Contextual Status Messages
+    // =====================================================
+    const STUDY_TIPS = [
+      'টিপস: প্রতিদিন একই সময়ে পড়ার রুটিন তৈরি করলে মনোযোগ ও মনে রাখার ক্ষমতা বাড়ে।',
+      'টিপস: কঠিন অধ্যায়গুলো ছোট ছোট অংশে ভাগ করে পড়লে দ্রুত আয়ত্ত হয়।',
+      'টিপস: বিগত বছরের বোর্ড ও এডমিশন প্রশ্ন সমাধান করলে পরীক্ষার প্যাটার্ন পরিষ্কার হয়।',
+      'টিপস: প্রতি ৪৫ মিনিট পড়াশোনার পর ৫–১০ মিনিট বিরতি নিলে মস্তিষ্ক সতেজ থাকে।',
+      'টিপস: পড়া শেষে নিজে নিজে ছোট নোট লিখলে রিভিশনের সময় অনেক বাঁচে।'
+    ];
+
+    const SPLASH_STATUS_STEPS = [
+      'কানেকশন ও ব্রাউজার পরিবেশ যাচাই করা হচ্ছে...',
+      'অ্যাড-ব্লকার স্ক্যান চলছে...',
+      '২৩টি প্ল্যাটফর্মের সার্ভার থেকে তথ্য সিঙ্ক হচ্ছে...',
+      'স্কুল, কলেজ ও এডমিশন ব্যাচগুলো সাজানো হচ্ছে...',
+      'ফ্রি ও পেইড রিসোর্স আলাদা করা হচ্ছে...',
+      'প্রায় প্রস্তুত! ড্যাশবোর্ডে প্রবেশ করছে...'
+    ];
+
+    const STEP_STATUS_MESSAGES = [
+      'ডাটা ফেচ হচ্ছে...',
+      'সর্বশেষ আপডেটকৃত ব্যাচগুলো যাচাই করা হচ্ছে...',
+      'ফ্রি ও পেইড কোর্স আলাদা করা হচ্ছে...',
+      'কোর্স ও রিসোর্স তালিকা প্রস্তুত করা হচ্ছে...',
+      'প্রায় শেষ! ইন্টারফেস লোড হচ্ছে...'
+    ];
+
+    // =====================================================
+    // All 14 Platforms Data
+    // =====================================================
+    const EDTECH_DATA = [
+      {
+        id: '10ms', name: '10 Minute School', bnName: 'টেন মিনিট স্কুল',
+        tagline: 'স্কুল, কলেজ, এডমিশন ও স্কিল ডেভেলপমেন্টের বৃহত্তম অনলাইন প্ল্যাটফর্ম',
+        url: 'https://10minuteschool.com', domain: '10minuteschool.com', badge: '10MS', grad: ['#f43f5e', '#e11d48'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-8 Online Batch', desc: 'সকল বিষয়ের লাইভ ক্লাস, রেকর্ডেড ভিডিও, লেকচার শিট ও মডেল টেস্ট।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৩,৫০০/বছর', url: 'https://10minuteschool.com' },
+          { category: 'school', group: 'SSC Science', groupBn: 'SSC বিজ্ঞান', title: 'SSC Full Batch - Science', desc: 'পদার্থ, রসায়ন, উচ্চতর গণিত ও জীববিজ্ঞানসহ পূর্ণাঙ্গ প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳২,৫০০–৳৪,৫০০', url: 'https://10minuteschool.com' },
+          { category: 'school', group: 'SSC Humanities', groupBn: 'SSC মানবিক', title: 'SSC Full Batch - Humanities', desc: 'মানবিক বিভাগের সকল আবশ্যিক ও বিভাগীয় বিষয়ের লাইভ ক্লাস।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৩,৫০০', url: 'https://10minuteschool.com' },
+          { category: 'school', group: 'SSC Business', groupBn: 'SSC ব্যবসায় শিক্ষা', title: 'SSC Full Batch - Business Studies', desc: 'হিসাববিজ্ঞান, ফিন্যান্স ও ব্যবসায় উদ্যোগসহ পূর্ণাঙ্গ ব্যাচ।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৩,৫০০', url: 'https://10minuteschool.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science Academic Batch', desc: 'বিজ্ঞান বিভাগের ১ম ও ২য় পত্রের লাইভ ক্লাস ও স্মার্ট নোট।', type: 'paid', feeLabel: 'আনুমানিক ৳৪,০০০–৳৬,০০০', url: 'https://10minuteschool.com' },
+          { category: 'college', group: 'HSC Humanities', groupBn: 'HSC মানবিক', title: 'HSC Humanities Academic Batch', desc: 'পৌরনীতি, অর্থনীতি, ভূগোল ও ইতিহাসের পূর্ণাঙ্গ একাডেমিক ব্যাচ।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৪,৫০০', url: 'https://10minuteschool.com' },
+          { category: 'college', group: 'HSC Business', groupBn: 'HSC ব্যবসায় শিক্ষা', title: 'HSC Commerce Academic Batch', desc: 'হিসাববিজ্ঞান, ফিন্যান্স, ম্যানেজমেন্ট ও মার্কেটিংয়ের ম্যাথ সলভসহ ক্লাস।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৪,৫০০', url: 'https://10minuteschool.com' },
+          { category: 'college', group: 'HSC Common', groupBn: 'HSC আবশ্যিক (BEI)', title: 'BEI Batch (Bangla, English, ICT)', desc: 'সকল বিভাগের জন্য আবশ্যিক ৩টি বিষয়ের পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳১,৫০০–৳২,৫০০', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: "Varsity 'A' & GST", groupBn: "ভার্সিটি 'ক' ও গুচ্ছ", title: 'Varsity A+GST Admission Course', desc: 'ঢাকা বিশ্ববিদ্যালয় ও সকল পাবলিক বিশ্ববিদ্যালয়ের বিজ্ঞান ইউনিটের প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,৫০০–৳৫,০০০', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: "Varsity 'B' & 'C'", groupBn: "ভার্সিটি 'খ' ও 'গ'", title: "Varsity 'B' & 'C' Unit Admission", desc: 'মানবিক ও ব্যবসায় শিক্ষা বিভাগের বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৪,৫০০', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Course', desc: 'বায়োলজি, কেমিস্ট্রি, ফিজিক্স, ইংরেজি ও সাধারণ জ্ঞানের প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,৫০০–৳৫,০০০', url: 'https://10minuteschool.com' },
+          { category: 'admission', group: 'Engineering', groupBn: 'ইঞ্জিনিয়ারিং', title: 'Engineering Admission Course', desc: 'বুয়েট ও প্রকৌশল বিশ্ববিদ্যালয়ের লিখিত ও MCQ প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳৪,০০০–৳৬,০০০', url: 'https://10minuteschool.com' },
+          { category: 'free_practice', group: 'Free Library', groupBn: 'ফ্রি লাইব্রেরি', title: 'Free Academic Video Library', desc: 'ষষ্ঠ থেকে দ্বাদশ শ্রেণির অধ্যায়ভিত্তিক ফ্রি ভিডিও ও রিসোর্স।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://10minuteschool.com/academic/' }
+        ]
+      },
+      {
+        id: 'shikho', name: 'Shikho', bnName: 'শিখো',
+        tagline: 'অ্যানিমেটেড ভিডিও লেসন, স্মার্ট নোট ও AI লার্নিং অভিজ্ঞতা',
+        url: 'https://shikho.com', domain: 'shikho.com', badge: 'শিখো', grad: ['#8b5cf6', '#6d28d9'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-8 Academic Program', desc: 'অ্যানিমেটেড ভিডিও লেসন ও লাইভ ক্লাসে জুনিয়র শ্রেণির প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৩,৫০০', url: 'https://shikho.com' },
+          { category: 'school', group: 'SSC Science', groupBn: 'SSC বিজ্ঞান', title: 'SSC Animated Live Batch (Science)', desc: 'বিজ্ঞান বিভাগের লাইভ ক্লাস, স্মার্ট নোট ও অ্যানিমেটেড ভিজুয়ালাইজেশন।', type: 'paid', feeLabel: 'আনুমানিক ৳২,৫০০–৳৪,০০০', url: 'https://shikho.com' },
+          { category: 'school', group: 'SSC Humanities', groupBn: 'SSC মানবিক', title: 'SSC Animated Batch (Humanities)', desc: 'মানবিক বিভাগের শিক্ষার্থীদের জন্য গুছানো লাইভ ব্যাচ ও নোট।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৩,২০০', url: 'https://shikho.com' },
+          { category: 'school', group: 'SSC Business', groupBn: 'SSC ব্যবসায় শিক্ষা', title: 'SSC Animated Batch (Business)', desc: 'ব্যবসায় শিক্ষা বিভাগের জন্য লাইভ ক্লাস ও স্মার্ট নোট।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৩,২০০', url: 'https://shikho.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science Animated + Live', desc: 'পদার্থ, রসায়ন, গণিত ও জীববিজ্ঞানের অ্যানিমেটেড ও লাইভ ব্যাচ।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,৫০০–৳৫,৫০০', url: 'https://shikho.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Batch', desc: 'MBBS ও ডেন্টাল ভর্তি পরীক্ষার পূর্ণাঙ্গ ক্লাস ও মক টেস্ট।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৪,৫০০', url: 'https://shikho.com' },
+          { category: 'admission', group: 'Engineering', groupBn: 'ইঞ্জিনিয়ারিং', title: 'Engineering Admission Batch', desc: 'BUET ও প্রকৌশল বিশ্ববিদ্যালয়ের প্রস্তুতিমূলক লাইভ ব্যাচ।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,৫০০–৳৫,৫০০', url: 'https://shikho.com' },
+          { category: 'admission', group: "Varsity 'A' & GST", groupBn: "ভার্সিটি 'ক' ও গুচ্ছ", title: 'Varsity Admission Batch', desc: 'সকল পাবলিক বিশ্ববিদ্যালয়ের ভর্তি প্রস্তুতি ও প্র্যাকটিস।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৪,৫০০', url: 'https://shikho.com' },
+          { category: 'free_practice', group: 'Free Demo', groupBn: 'ফ্রি ডেমো ও নোট', title: 'Animated Demo Classes & Notes', desc: 'অ্যানিমেটেড ট্রায়াল ভিডিও লেসন এবং ফ্রি স্মার্ট নোট।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://shikho.com' }
+        ]
+      },
+      {
+        id: 'acs', name: 'ACS / Apars Classroom', bnName: 'অপারস ক্লাসরুম',
+        tagline: 'HSC বিজ্ঞান ও বুয়েট/মেডিকেল/ঢাবি এডমিশন স্পেশালিস্ট',
+        url: 'https://aparsclassroom.com', domain: 'aparsclassroom.com', badge: 'ACS', grad: ['#0284c7', '#2563eb'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'ACS Future School (Class 6-8)', desc: 'ষষ্ঠ থেকে অষ্টম শ্রেণির লাইভ ক্লাস ও মেন্টর সাপোর্ট।', type: 'paid', feeLabel: 'আনুমানিক ৳১,৫০০–৳২,৫০০', url: 'https://aparsclassroom.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Physics, Math, Chem, Bio Cycles', desc: 'পদার্থ, গণিত, রসায়ন ও জীববিজ্ঞানের অধ্যায়ভিত্তিক পূর্ণাঙ্গ সাইকেল।', type: 'paid', feeLabel: 'আনুমানিক ৳৮০০–৳১,২০০/সাইকেল', url: 'https://aparsclassroom.com' },
+          { category: 'college', group: 'HSC Common', groupBn: 'HSC আবশ্যিক (BEI)', title: 'HSC EBI (English, Bangla, ICT) Batch', desc: 'সকল বিভাগের জন্য আবশ্যিক ৩টি বিষয়ের পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳১,২০০–৳২,০০০', url: 'https://aparsclassroom.com' },
+          { category: 'admission', group: 'Engineering', groupBn: 'ইঞ্জিনিয়ারিং', title: 'Engineering (BUET/CKRUET) Batch', desc: 'বুয়েট ও প্রকৌশল বিশ্ববিদ্যালয়ের লিখিত ও MCQ প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৫,০০০', url: 'https://aparsclassroom.com' },
+          { category: 'admission', group: "Varsity 'A' & GST", groupBn: "ভার্সিটি 'ক' ও গুচ্ছ", title: 'Varsity + GST Admission Batch', desc: 'ঢাবি, জাবি, রাবি, চবি ও গুচ্ছ ভর্তি পরীক্ষার পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳২,৫০০–৳৪,০০০', url: 'https://aparsclassroom.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Admission Batch', desc: 'মেডিকেল ও ডেন্টাল ভর্তি পরীক্ষার স্পেশাল গাইডলাইন ও ক্লাস।', type: 'paid', feeLabel: 'আনুমানিক ৳২,৫০০–৳৪,০০০', url: 'https://aparsclassroom.com' }
+        ]
+      },
+      {
+        id: 'hulkenstein', name: 'HulkENSTEIN', bnName: 'হাল্কেনস্টাইন',
+        tagline: 'HSC একাডেমিক শর্টকাট, এডমিশন প্রিপারেশন ও প্রশ্নব্যাংক স্পেশালিস্ট',
+        url: 'https://hulkenstein.com', domain: 'hulkenstein.com', logo: 'https://instasize.com/api/image/e615ad369a5d26037d22501a9b5352face175700eea55736197ce8e4872c5dd8.png', badge: 'HK', grad: ['#10b981', '#047857'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'SSC Science', groupBn: 'SSC বিজ্ঞান', title: 'SSC Science Academic & Revision', desc: 'SSC বিজ্ঞান বিভাগের একাডেমিক, শর্টকাট ও রিভিশন কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳১,৫০০–৳২,৮০০', url: 'https://hulkenstein.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science Shortcut & Test Paper Solve', desc: 'HSC বিজ্ঞানের মূল বিষয়ের বেসিক ও শর্টকাট টেকনিক কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳১,৮০০–৳৩,৫০০', url: 'https://hulkenstein.com' },
+          { category: 'admission', group: 'Engineering', groupBn: 'ইঞ্জিনিয়ারিং', title: 'Engineering Prep & Q-Bank', desc: 'ইঞ্জিনিয়ারিং এডমিশনের প্রশ্নব্যাংক সমাধান ও পূর্ণাঙ্গ প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৩,৮০০', url: 'https://hulkenstein.com' },
+          { category: 'admission', group: "Varsity 'A' & GST", groupBn: "ভার্সিটি 'ক' ও গুচ্ছ", title: 'Varsity A+GST Admission Batch', desc: 'ঢাকা বিশ্ববিদ্যালয় ও গুচ্ছ ভর্তি পরীক্ষার স্পেশাল ব্যাচ।', type: 'paid', feeLabel: 'আনুমানিক ৳১,৮০০–৳৩,২০০', url: 'https://hulkenstein.com' },
+          { category: 'free_practice', group: 'Guidelines', groupBn: 'গাইডলাইন ও ব্লগ', title: 'Free Guidelines & Study Blogs', desc: 'বিনামূল্যে পড়াশোনার গাইডলাইন, রুটিন ও স্টাডি ব্লগ।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://hulkenstein.com' }
+        ]
+      },
+      {
+        id: 'medico', name: 'Medico', bnName: 'মেডিকো',
+        tagline: 'মেডিকেল ও ডেন্টাল ভর্তি প্রস্তুতি ও বায়োলজি ফাউন্ডেশন',
+        url: 'https://medico.com.bd', domain: 'medico.com.bd', badge: 'MED', grad: ['#ef4444', '#b91c1c'],
+        tags: ['কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Biology & Medical Foundation', desc: 'HSC বায়োলজি একাডেমিক প্রস্তুতি ও মেডিকেল ফাউন্ডেশন ক্লাস।', type: 'paid', feeLabel: 'আনুমানিক ৳২,৫০০–৳৪,৫০০', url: 'https://medico.com.bd' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical & Dental Full Course', desc: 'MBBS ও ডেন্টাল ভর্তি পরীক্ষার পূর্ণাঙ্গ ক্লাস ও পরীক্ষা।', type: 'paid', feeLabel: 'আনুমানিক ৳৬,০০০–৳১২,০০০', url: 'https://medico.com.bd' },
+          { category: 'free_practice', group: 'Sample Questions', groupBn: 'গাইডলাইন ও প্রশ্ন', title: 'Medical Guideline & Sample Questions', desc: 'মেডিকেল ভর্তি পরীক্ষার ফ্রি গাইডলাইন ও নমুনা প্রশ্নপত্র।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://medico.com.bd' }
+        ]
+      },
+      {
+        id: 'bob', name: 'Battle of Biology', bnName: 'ব্যাটেল অব বায়োলজি',
+        tagline: 'বায়োলজি একাডেমিক ও মেডিকেল এডমিশন স্পেশালিস্ট',
+        url: 'https://www.battlesofbiology.org/en/courses', domain: 'battlesofbiology.org', badge: 'BoB', grad: ['#22c55e', '#15803d'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'SSC Science', groupBn: 'SSC বিজ্ঞান', title: 'SSC Biology Special', desc: 'নবম ও দশম শ্রেণির জীববিজ্ঞানের সহজ ও চিত্রভিত্তিক কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳১,০০০–৳১,৮০০', url: 'https://www.battlesofbiology.org/en/courses' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Biology 1st & 2nd Paper Cycle', desc: 'HSC জীববিজ্ঞান ১ম ও ২য় পত্রের পূর্ণাঙ্গ একাডেমিক সাইকেল।', type: 'paid', feeLabel: 'আনুমানিক ৳১,২০০–৳২,২০০', url: 'https://www.battlesofbiology.org/en/courses' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Biology Masterclass', desc: 'মেডিকেল ও ডেন্টাল ভর্তি পরীক্ষার বায়োলজি মাস্টারক্লাস।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৩,৫০০', url: 'https://www.battlesofbiology.org/en/courses' },
+          { category: 'free_practice', group: 'Notes & Quiz', groupBn: 'নোট ও কুইজ', title: 'Free Practice Notes & Quizzes', desc: 'বিনামূল্যে বায়োলজি প্র্যাকটিস নোট ও কুইজ।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://www.battlesofbiology.org/en/courses' }
+        ]
+      },
+      {
+        id: 'bondipathshala', name: 'Bondi Pathshala', bnName: 'বন্দি পাঠশালা',
+        tagline: 'বিজ্ঞান বিভাগের শিক্ষার্থীদের জনপ্রিয় লাইভ ক্লাস ও এডমিশন প্ল্যাটফর্ম',
+        url: 'https://bondipathshala.com.bd', domain: 'bondipathshala.com.bd', badge: 'BP', grad: ['#f97316', '#c2410c'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'SSC Science', groupBn: 'SSC বিজ্ঞান', title: 'SSC Science Full Batch', desc: 'SSC বিজ্ঞান বিভাগের পূর্ণাঙ্গ একাডেমিক ও রিভিশন কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳১,৮০০–৳৩,০০০', url: 'https://bondipathshala.com.bd' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science Academic & Last Moment Prep', desc: 'পদার্থ, রসায়ন, গণিত ও জীববিজ্ঞানের লাইভ একাডেমিক ব্যাচ।', type: 'paid', feeLabel: 'আনুমানিক ৳২,৫০০–৳৪,৫০০', url: 'https://bondipathshala.com.bd' },
+          { category: 'admission', group: "Varsity 'A' & GST", groupBn: "ভার্সিটি 'ক' ও গুচ্ছ", title: 'Varsity A & Engineering Admission', desc: 'ভার্সিটি ও ইঞ্জিনিয়ারিং ভর্তি পরীক্ষার পূর্ণাঙ্গ কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৫,০০০', url: 'https://bondipathshala.com.bd' },
+          { category: 'free_practice', group: 'Free Archive', groupBn: 'ফ্রি ক্লাস আর্কাইভ', title: 'Free Class Archive & Exam Prep', desc: 'ফ্রি ক্লাস আর্কাইভ ও পরীক্ষার প্রস্তুতির রিসোর্স।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://bondipathshala.com.bd' }
+        ]
+      },
+      {
+        id: 'udvash', name: 'Udvash-Unmesh-Uttoron', bnName: 'উদ্ভাস-উন্মেষ-উত্তরণ',
+        tagline: 'অফলাইন ও অনলাইন কোচিং এবং নিয়মিত মডেল টেস্টের বিশ্বস্ত প্রতিষ্ঠান',
+        url: 'https://udvash-unmesh.com', domain: 'udvash-unmesh.com', badge: 'U-U', grad: ['#3b82f6', '#1d4ed8'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-8 Academic Program', desc: 'প্রিন্টেড বই ও সাপ্তাহিক পরীক্ষাসহ একাডেমিক প্রোগ্রাম।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৮,০০০', url: 'https://udvash-unmesh.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Science Academic & Model Test', desc: 'প্যারালাল টেক্সট বই, লাইভ ক্লাস ও নিয়মিত ডেইলি এক্সাম।', type: 'paid', feeLabel: 'আনুমানিক ৳৬,০০০–৳১২,০০০', url: 'https://udvash-unmesh.com' },
+          { category: 'admission', group: 'Engineering', groupBn: 'ইঞ্জিনিয়ারিং', title: 'Engineering (BUET/CKRUET) Program', desc: 'কনসেপ্ট বুক, প্রশ্নব্যাংক, লাইভ ক্লাস ও মডেল টেস্ট।', type: 'paid', feeLabel: 'আনুমানিক ৳১০,০০০–৳১৬,০০০', url: 'https://udvash-unmesh.com' },
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical Unmesh Program', desc: 'দাগানো বই, বায়োলজি/কেমিস্ট্রি ক্লাস ও ডেইলি/উইকলি এক্সাম।', type: 'paid', feeLabel: 'আনুমানিক ৳৮,০০০–৳১৪,০০০', url: 'https://udvash-unmesh.com' },
+          { category: 'free_practice', group: 'Free Q-Bank', groupBn: 'ফ্রি মাস্টারক্লাস', title: 'Free Masterclasses & Sample Q-Bank', desc: 'ফ্রি মাস্টারক্লাস ও নমুনা প্রশ্নব্যাংক ডাউনলোড সুবিধা।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://udvash-unmesh.com' }
+        ]
+      },
+      {
+        id: 'roots', name: 'ROOTs Edu', bnName: 'রুটস এডু',
+        tagline: 'HSC ও এডমিশন প্র্যাকটিস ও অ্যাপ-ভিত্তিক এক্সাম সিস্টেম',
+        url: 'https://rootsedulive.com', domain: 'rootsedulive.com', badge: 'ROOTs', grad: ['#f59e0b', '#b45309'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'SSC Science', groupBn: 'SSC বিজ্ঞান', title: 'SSC Science Revision', desc: 'SSC বিজ্ঞান বিভাগের লাইভ ক্লাস ও অ্যাপ-ভিত্তিক এক্সাম।', type: 'paid', feeLabel: 'আনুমানিক ৳১,৮০০–৳৩,০০০', url: 'https://rootsedulive.com' },
+          { category: 'college', group: 'HSC Business', groupBn: 'HSC ব্যবসায় শিক্ষা', title: 'HSC Science & Business Studies Batch', desc: 'ইঞ্জিনিয়ারিং/মেডিকেল ফাউন্ডেশনসহ একাডেমিক কোর্স।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৫,০০০', url: 'https://rootsedulive.com' },
+          { category: 'admission', group: 'Engineering', groupBn: 'ইঞ্জিনিয়ারিং', title: 'Engineering, Medical & Varsity Admission', desc: 'বুয়েট, মেডিকেল ও ভার্সিটি এডমিশনের পূর্ণাঙ্গ প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳৩,০০০–৳৫,০০০', url: 'https://rootsedulive.com' },
+          { category: 'free_practice', group: 'App Trial', groupBn: 'অ্যাপ ট্রায়াল', title: 'App Trial & Q-Bank', desc: 'ফ্রি ট্রায়াল ক্লাস এবং প্রশ্নব্যাংক অনুশীলন।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://rootsedulive.com' }
+        ]
+      },
+      {
+        id: 'chorcha', name: 'Chorcha', bnName: 'চর্চা',
+        tagline: 'আনলিমিটেড MCQ প্র্যাকটিস, বিগত প্রশ্নব্যাংক ও লাইভ মক টেস্ট',
+        url: 'https://chorcha.net', domain: 'chorcha.net', badge: 'চর্চা', grad: ['#6366f1', '#4338ca'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'SSC Science', groupBn: 'SSC বিজ্ঞান', title: 'SSC Q-Bank & MCQ Practice', desc: 'বিগত বছরের SSC বোর্ড প্রশ্ন ও অধ্যায়ভিত্তিক দ্রুত MCQ প্র্যাকটিস।', type: 'free', feeLabel: 'ফ্রি (প্রিমিয়াম অপশনসহ)', url: 'https://chorcha.net' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Past Papers & Live Exams', desc: 'HSC সকল বিভাগের প্রশ্নব্যাংক সমাধান ও লাইভ মডেল টেস্ট।', type: 'free', feeLabel: 'ফ্রি (প্রিমিয়াম অপশনসহ)', url: 'https://chorcha.net' },
+          { category: 'admission', group: "Varsity 'A' & GST", groupBn: "ভার্সিটি 'ক' ও গুচ্ছ", title: 'Admission Q-Bank & Live Exams', desc: 'মেডিকেল, ইঞ্জিনিয়ারিং ও ভার্সিটির বিগত প্রশ্ন ও লাইভ এক্সাম।', type: 'free', feeLabel: 'ফ্রি (প্রিমিয়াম অপশনসহ)', url: 'https://chorcha.net' }
+        ]
+      },
+      {
+        id: 'retina', name: 'Retina', bnName: 'রেটিনা',
+        tagline: 'মেডিকেল ও ডেন্টাল ভর্তি কোচিংয়ের সুপরিচিত প্রতিষ্ঠান',
+        url: 'https://retina.com.bd', domain: 'retina.com.bd', badge: 'RET', grad: ['#14b8a6', '#0f766e'],
+        tags: ['এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'admission', group: 'Medical & Dental', groupBn: 'মেডিকেল ও ডেন্টাল', title: 'Medical & Dental Coaching', desc: 'মেডিকেল ও ডেন্টাল ভর্তি পরীক্ষার পূর্ণাঙ্গ কোচিং প্রোগ্রাম।', type: 'paid', feeLabel: 'আনুমানিক ৳৮,০০০–৳১৫,০০০', url: 'https://retina.com.bd' },
+          { category: 'free_practice', group: 'Sample Quiz', groupBn: 'তথ্য ও কুইজ', title: 'Admission Info & Sample Quiz', desc: 'মেডিকেল ভর্তি তথ্য ও ফ্রি স্যাম্পল কুইজ।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://retina.com.bd' }
+        ]
+      },
+      {
+        id: 'edutune', name: 'Edutune', bnName: 'এডুটিউন',
+        tagline: 'স্কুল ও কলেজের শিক্ষার্থীদের জন্য ইন্টারঅ্যাক্টিভ একাডেমিক কোর্স',
+        url: 'https://edutune.com', domain: 'edutune.com', badge: 'ET', grad: ['#a855f7', '#7e22ce'],
+        tags: ['স্কুল', 'কলেজ'],
+        courses: [
+          { category: 'school', group: 'Class 5-8', groupBn: 'ক্লাস ৫-৮', title: 'Class 6-10 Interactive Courses', desc: 'ষষ্ঠ থেকে দশম শ্রেণির ইন্টারঅ্যাক্টিভ একাডেমিক ভিডিও ও প্র্যাকটিস।', type: 'paid', feeLabel: 'আনুমানিক ৳১,৫০০–৳৩,০০০', url: 'https://edutune.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Academic & Model Test Prep', desc: 'HSC শিক্ষার্থীদের জন্য একাডেমিক ও মডেল টেস্ট প্রস্তুতি।', type: 'paid', feeLabel: 'আনুমানিক ৳২,০০০–৳৪,০০০', url: 'https://edutune.com' }
+        ]
+      },
+      {
+        id: 'muktopaath', name: 'Muktopaath', bnName: 'মুক্তপাঠ',
+        tagline: 'বাংলাদেশ সরকারের তৈরি উন্মুক্ত ও সম্পূর্ণ ফ্রি ই-লার্নিং প্ল্যাটফর্ম',
+        url: 'https://muktopaath.gov.bd', domain: 'muktopaath.gov.bd', badge: 'MP', grad: ['#16a34a', '#166534'],
+        tags: ['ফ্রি', 'স্কিল'],
+        courses: [
+          { category: 'free_practice', group: 'Govt e-Learning', groupBn: 'সরকারি ই-লার্নিং', title: 'Govt e-Learning Academic & ICT Courses', desc: 'শিক্ষার্থীদের জন্য একাডেমিক ও তথ্যপ্রযুক্তি বিষয়ক সরকারি ফ্রি কোর্স।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://muktopaath.gov.bd' },
+          { category: 'free_practice', group: 'Career Training', groupBn: 'ক্যারিয়ার প্রশিক্ষণ', title: 'Teacher Training & Career Courses', desc: 'সার্টিফিকেটসহ ক্যারিয়ার উন্নয়নের ফ্রি কোর্সসমূহ।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://muktopaath.gov.bd' }
+        ]
+      },
+      {
+        id: 'satt', name: 'Satt Academy & Sohopathi', bnName: 'স্যাট একাডেমি ও সহপাঠী',
+        tagline: 'ক্লাস ৬-১২ বোর্ড প্রশ্নব্যাংক, সৃজনশীল ও MCQ সমাধানের ফ্রি সংগ্রহশালা',
+        url: 'https://sattacademy.com', domain: 'sattacademy.com', badge: 'SATT', grad: ['#0ea5e9', '#0369a1'],
+        tags: ['স্কুল', 'কলেজ', 'এডমিশন', 'ফ্রি'],
+        courses: [
+          { category: 'school', group: 'SSC Science', groupBn: 'SSC বিজ্ঞান', title: 'Class 6-12 Board Q-Solutions & MCQ Bank', desc: 'ষষ্ঠ থেকে দ্বাদশ শ্রেণির বোর্ড প্রশ্ন ও ব্যাখ্যাসহ MCQ সমাধান।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://sattacademy.com' },
+          { category: 'college', group: 'HSC Science', groupBn: 'HSC বিজ্ঞান', title: 'HSC Board Creative & MCQ Solutions', desc: 'HSC সকল বিভাগের বিগত বছরের সৃজনশীল ও MCQ প্রশ্ন সমাধান।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://sattacademy.com' },
+          { category: 'admission', group: "Varsity 'A' & GST", groupBn: "ভার্সিটি 'ক' ও গুচ্ছ", title: 'Varsity & Medical MCQ Archive', desc: 'ভার্সিটি ও মেডিকেল ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন আর্কাইভ।', type: 'free', feeLabel: 'সম্পূর্ণ ফ্রি', url: 'https://sattacademy.com' }
+        ]
+      }
+    ];
+
+    // =====================================================
+    // State Management
+    // =====================================================
+    // নতুন প্ল্যাটফর্ম ও কোর্স (২ জানুয়ারি ২০২৭-এ ওয়েব সার্চ থেকে নেওয়া)
+    (() => {
+      const FEE = 'ফি ওয়েবসাইটে দেখুন';
+      const BN = { 'Class 5-8':'ক্লাস ৫-৮', 'SSC Science':'SSC বিজ্ঞান', 'SSC Business':'SSC ব্যবসায় শিক্ষা', 'HSC Science':'HSC বিজ্ঞান', 'HSC Humanities':'HSC মানবিক', 'HSC Business':'HSC ব্যবসায় শিক্ষা', 'HSC Common':'HSC আবশ্যিক (BEI)', 'Medical & Dental':'মেডিকেল ও ডেন্টাল', 'Varsity':'ভার্সিটি ভর্তি' };
+      const C = (url, group, title, fee = FEE) => ({ category: group.startsWith('HSC') ? 'college' : /^(SSC|Class)/.test(group) ? 'school' : 'admission', group, groupBn: BN[group], title, desc: title + ' — সিলেবাস, সময়সূচি ও ভর্তি তথ্য অফিসিয়াল সাইটে দেখুন।', type: 'paid', feeLabel: fee, url });
+      const add = (id, list) => { const p = EDTECH_DATA.find(x => x.id === id); list.forEach(a => p.courses.push(C(a[2] || p.url, a[0], a[1]))); };
+      const T = 'https://10minuteschool.com/academic/';
+      add('10ms', [['Class 5-8','Class 6 Online Batch',T+'6/'], ['Class 5-8','Class 7 Online Batch',T+'7'], ['Class 5-8','Class 8 Online Batch',T+'8'], ['SSC Science','SSC 2028 Online Batch',T+'9'], ['SSC Business','SSC 29 Business Studies Course'], ['HSC Science','HSC 2027 Online Batch'], ['HSC Science','HSC 2028 PCMB Batch'], ['HSC Humanities','HSC 2028 Geography, Economics, Civics'], ['HSC Business','HSC 2028 Finance, Accounting, Management'], ['HSC Common','HSC 2028 Bangla, English, ICT']]);
+      const A = 'https://app.aparsclassroom.bd/courses';
+      add('acs', [['HSC Science','ACS HSC 2028 Physics Course',A], ['HSC Science','ACS Higher Math Academic Cycle HSC 28',A], ['HSC Humanities','HSC 26 Arts & Commerce Academic Course',A], ['Varsity','ACS IBA BBA Admission Batch 2026',A], ['Medical & Dental','Second Timers Medical Admission Batch 2026',A], ['Varsity','Archimio Architecture Admission 2026',A]]);
+      const N = (id, name, bnName, url, grad, tagline, courses) => {
+        const list = courses.map(a => C(url, a[0], a[1], a[2]));
+        const cats = [...new Set(list.map(c => ({ school:'স্কুল', college:'কলেজ', admission:'এডমিশন' })[c.category]))];
+        EDTECH_DATA.push({ id, name, bnName, tagline, url, domain: new URL(url).hostname.replace('www.', ''), badge: name.split(' ').map(w => w[0]).join('').slice(0, 3), grad, tags: cats, courses: list });
+      };
+      N('ars','ARS Academy','এআরএস একাডেমি','https://arsacademy.tech/',['#0ea5e9','#1d4ed8'],'SSC ও HSC-এর লাইভ ক্লাস, সাপ্তাহিক পরীক্ষা ও ভুল ট্র্যাকিং',[['SSC Science','SSC Mission-Map Course'],['HSC Science','HSC Mission-Map Course']]);
+      N('bondhu','BondhuSchool','বন্ধুস্কুল','https://bondhuschool.com/',['#f97316','#ea580c'],'SSC, HSC ও ভর্তি প্রস্তুতির অনলাইন কোর্স',[['Varsity','NSU Admission Program']]);
+      N('biddabuzz','Bidda Buzz','বিদ্যা বাজ','https://biddabuzz.com/',['#eab308','#ca8a04'],'একাডেমিক, স্কিল ও জব প্রস্তুতির লাইভ ব্যাচ',[['SSC Science','SSC Academic Courses'],['HSC Science','HSC Academic Courses']]);
+      N('nahiyan','Nahiyan Academy','নাহিয়ান একাডেমি','https://nahiyanacademy.com/',['#14b8a6','#0f766e'],'SSC, HSC, ভর্তি ও সরকারি চাকরির প্রস্তুতি',[['SSC Science','Class 9 Complete Support','৳৪,০০০'],['SSC Science','SSC 4 Grouping Subjects','৳৩,৫০০'],['SSC Science','SSC General Math & Higher Math','৳৩,০০০'],['HSC Science','HSC 4 Grouping Subjects','৳৪,২০০'],['HSC Science','HSC General & Higher Math','৳৩,৮০০'],['HSC Common','HSC Bangla, English, ICT','৳৩,২০০']]);
+      N('bacbon','BacBon School','ব্যাকবন স্কুল','https://bacbonschool.com/',['#6366f1','#4338ca'],'SSC, HSC ও ভর্তি পরীক্ষার অনলাইন কোর্স',[['SSC Science','SSC Courses'],['HSC Science','HSC Courses'],['Varsity','University Admission Courses']]);
+      N('uttor','Uttor','উত্তর','https://www.uttor.net/',['#ec4899','#be185d'],'প্রশ্নব্যাংক, AI টিউটর ও লাইভ এক্সাম',[['SSC Science','SSC Question Bank & Exams'],['HSC Science','HSC Question Bank & Exams'],['Varsity','Admission Question Bank']]);
+      N('ieducation','I Education','আই এডুকেশন','https://ieducationbd.com/',['#8b5cf6','#6d28d9'],'SSC, HSC ও ভর্তি প্রস্তুতি, মানবিক ও বিভাগ পরিবর্তনসহ',[['HSC Humanities','HSC Courses (Humanities)'],['Varsity','DO OR DIE JU Online Exam Batch'],['Varsity','RU + CU ICU Batch']]);
+      N('sufian','Sufian Academy','সুফিয়ান একাডেমি','https://www.sufianacademy.com/',['#22c55e','#15803d'],'HSC ও ভার্সিটি ভর্তি প্রস্তুতি',[['HSC Common','EBI Exam Batch (HSC 26 & 27)','৳২৯৯'],['HSC Common','অপরিচিতা বাংলা ব্যাচ','৳৭৫০']]);
+      N('bht','BHT Biology Haters','বায়োলজি হেটার্স','https://bht.one/course',['#ef4444','#991b1b'],'বায়োলজির লাইভ ও রেকর্ডেড কোর্স',[['HSC Science','HSC 27 Biology Short Course','৳৭৫০'],['HSC Science','HSC 28 Biology Long Course','৳১,৯৯৯']]);
+    })();
+
+    const state = {
+      view: 'overview',  // 'overview' | 'directory'
+      step: 0,           // 0 = Platform, 1 = Category, 2 = Group, 3 = Courses
+      platformId: null,
+      categoryId: null,
+      groupKey: null,
+      searchQuery: '',
+      filter: 'all',     // 'all' | 'free' | 'paid'
+      stepTimerId: null
+    };
+
+    // =====================================================
+    // Utilities
+    // =====================================================
+    function toBnDigits(num) {
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, d => bn[d]);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTotals() {
+      const totalPlatforms = EDTECH_DATA.length;
+      let totalCourses = 0;
+      let freeCount = 0;
+      let paidCount = 0;
+      EDTECH_DATA.forEach(p => {
+        totalCourses += p.courses.length;
+        p.courses.forEach(c => {
+          if (c.type === 'free') freeCount += 1;
+          else paidCount += 1;
+        });
+      });
+      return { totalPlatforms, totalCourses, freeCount, paidCount };
+    }
+
+    // =====================================================
+    // Bookmark (Saved Courses) Helpers
+    // =====================================================
+    function getCourseKey(course, platformId) {
+      return `${platformId || ''}::${course.category}::${course.group}::${course.title}`;
+    }
+
+    function loadSavedSet() {
+      try {
+        const raw = localStorage.getItem('fcr_saved_courses_v1');
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function persistSavedSet(set) {
+      try {
+        localStorage.setItem('fcr_saved_courses_v1', JSON.stringify(Array.from(set)));
+      } catch (e) {}
+    }
+
+    let savedCourses = loadSavedSet();
+
+    function updateSavedBadges() {
+      const count = savedCourses.size;
+      const bn = toBnDigits(count);
+      const navBadge = document.getElementById('savedNavBadge');
+      const filterBadge = document.getElementById('savedFilterCount');
+      if (navBadge) {
+        navBadge.textContent = bn;
+        navBadge.classList.toggle('hidden', count === 0);
+      }
+      if (filterBadge) filterBadge.textContent = bn;
+    }
+
+    function toggleSaveCourse(key, btnEl) {
+      if (savedCourses.has(key)) {
+        savedCourses.delete(key);
+        if (btnEl) {
+          btnEl.classList.remove('saved', 'heart-pop');
+          btnEl.setAttribute('aria-pressed', 'false');
+        }
+        window.fcrToast?.('সংরক্ষণ থেকে সরানো হয়েছে');
+      } else {
+        savedCourses.add(key);
+        if (btnEl) {
+          btnEl.classList.add('saved');
+          btnEl.classList.remove('heart-pop');
+          void btnEl.offsetWidth;
+          btnEl.classList.add('heart-pop');
+          btnEl.setAttribute('aria-pressed', 'true');
+        }
+        window.fcrToast?.('কোর্সটি সংরক্ষিত হয়েছে ♥');
+      }
+      persistSavedSet(savedCourses);
+      updateSavedBadges();
+      if (state.filter === 'saved' && state.view === 'directory') render();
+    }
+
+    function openSavedCourses() {
+      setFilter('saved', false);
+      state.view = 'directory';
+      state.step = 0;
+      state.platformId = null;
+      state.categoryId = null;
+      state.groupKey = null;
+      state.searchQuery = '';
+      const si = document.getElementById('searchInput');
+      const ni = document.getElementById('navSearchInput');
+      if (si) si.value = '';
+      if (ni) ni.value = '';
+      document.getElementById('clearSearchBtn')?.classList.add('hidden');
+      document.getElementById('overviewSection').classList.add('hidden');
+      document.getElementById('directorySection').classList.remove('hidden');
+      renderDirectoryStatsBar();
+      clearStepTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================
+    // Live Search Keyword Highlight Helper
+    // =====================================================
+    function highlightText(str, query) {
+      const safe = escapeHtml(str);
+      const q = (query || '').trim();
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      try {
+        return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark class="search-hl">$1</mark>');
+      } catch (e) {
+        return safe;
+      }
+    }
+
+    function matchesFilter(course, platformId) {
+      if (state.filter === 'all') return true;
+      if (state.filter === 'saved') {
+        return savedCourses.has(getCourseKey(course, platformId));
+      }
+      return course.type === state.filter;
+    }
+
+    function getCategoryIcon(iconType) {
+      const icons = {
+        school: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z"/></svg>`,
+        college: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`,
+        admission: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+        practice: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+      };
+      return icons[iconType] || icons.school;
+    }
+
+    // Official Platform Logo with Multi-Source Fallback Chain + Safe Monogram Fallback
+    function getLogoSources(domain) {
+      const d = encodeURIComponent(domain);
+      return [
+        `https://www.google.com/s2/favicons?domain=${d}&sz=256`,
+        `https://icons.duckduckgo.com/ip3/${d}.ico`,
+        `https://icon.horse/icon/${d}`,
+        `https://${domain}/apple-touch-icon.png`,
+        `https://${domain}/favicon.ico`
+      ];
+    }
+
+    function renderPlatformBadge(plat, sizeClass = 'w-12 h-12', textClass = 'text-xs') {
+      const [c1, c2] = plat.grad;
+      const fallbackInner = `
+        <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 60 60" fill="none">
+          <circle cx="52" cy="8" r="22" fill="white" />
+          <circle cx="8" cy="54" r="14" fill="white" />
+        </svg>
+        <span class="relative z-10 text-white font-extrabold ${textClass} tracking-tight leading-none text-center px-1">${escapeHtml(plat.badge)}</span>
+      `;
+
+      if (!plat.domain) {
+        return `
+          <div class="${sizeClass} rounded-2xl relative flex items-center justify-center shrink-0 select-none overflow-hidden shadow-md border border-white/25"
+               style="background: linear-gradient(135deg, ${c1}, ${c2}); box-shadow: 0 8px 18px -6px ${c1}88, inset 0 1px 0 rgba(255,255,255,0.35);">
+            ${fallbackInner}
+          </div>
+        `;
+      }
+
+      const sources = getLogoSources(plat.domain);
+      const firstSrc = plat.logo || sources[0];
+      const startTry = plat.logo ? '0' : '1';
+      return `
+        <div class="${sizeClass} rounded-2xl relative flex items-center justify-center shrink-0 select-none overflow-hidden bg-white shadow-md border border-slate-200 dark:border-slate-700">
+          <div class="platform-logo-fallback flex absolute inset-0 items-center justify-center"
+               style="background: linear-gradient(135deg, ${c1}, ${c2}); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);">
+            ${fallbackInner}
+          </div>
+          <img
+            src="${escapeHtml(firstSrc)}"
+            data-domain="${escapeHtml(plat.domain)}"
+            data-try="${startTry}"
+            alt="${escapeHtml(plat.name)} logo"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            class="platform-logo-img relative z-10 w-full h-full object-contain p-1 bg-white opacity-0 transition-opacity duration-300"
+          />
+        </div>
+      `;
+    }
+
+    function bindLogoFallbacks(root = document) {
+      try {
+        root.querySelectorAll('img.platform-logo-img').forEach(img => {
+          if (img.dataset.bound === '1') return;
+          img.dataset.bound = '1';
+          const showImg = () => {
+            img.classList.remove('opacity-0');
+            img.classList.add('opacity-100');
+          };
+          const hideImg = () => {
+            img.style.display = 'none';
+          };
+          const nextSource = () => {
+            const d = img.dataset.domain;
+            const i = Number(img.dataset.try || 0);
+            const list = d ? getLogoSources(d) : [];
+            if (i < list.length) {
+              img.dataset.try = String(i + 1);
+              img.src = list[i];
+            } else {
+              hideImg();
+            }
+          };
+          const checkLoaded = () => {
+            if (img.naturalWidth <= 0) {
+              nextSource();
+              return;
+            }
+            // Google returns a generic 16x16 globe when no official favicon is indexed
+            if (img.src.includes('google.com/s2/favicons') && img.naturalWidth <= 16) {
+              nextSource();
+              return;
+            }
+            showImg();
+          };
+          img.addEventListener('load', checkLoaded);
+          img.addEventListener('error', nextSource);
+          if (img.complete) {
+            checkLoaded();
+          }
+        });
+      } catch (e) {
+        // Silently ignore logo binding errors
+      }
+    }
+
+    // =====================================================
+    // Safe Ad-Blocker Bait Check
+    // =====================================================
+    function detectAdBlockerBait() {
+      return new Promise(resolve => {
+        try {
+          const bait = document.createElement('div');
+          bait.innerHTML = '&nbsp;';
+          bait.className = 'adsbox ad-placement pub_300x250';
+          bait.style.cssText = 'position:absolute; top:-9999px; left:-9999px; width:2px; height:2px; pointer-events:none;';
+          document.body.appendChild(bait);
+          setTimeout(() => {
+            try {
+              const style = window.getComputedStyle(bait);
+              const blocked = (
+                bait.offsetHeight === 0 ||
+                style.display === 'none' ||
+                style.visibility === 'hidden'
+              );
+              bait.remove();
+              resolve(blocked);
+            } catch (e) {
+              try { bait.remove(); } catch (_) {}
+              resolve(false);
+            }
+          }, 120);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    // =====================================================
+    // 1. INITIAL 10-SECOND WELCOME SPLASH
+    // =====================================================
+    // Ads load only after the welcome screen closes
+    function loadAds() {
+      const add = (src, zone) => {
+        const el = document.createElement('script');
+        el.async = true;
+        el.setAttribute('data-cfasync', 'false');
+        if (zone) el.dataset.zone = zone;
+        el.src = src;
+        document.body.appendChild(el);
+      };
+      add('https://quge5.com/88/tag.min.js', '330049');
+      add('https://5gvci.com/act/files/tag.min.js?z=12614255');
+      add('https://nap5k.com/tag.min.js', '12614256');
+    }
+
+    async function isAdNetworkBlocked() {
+      if (!navigator.onLine) return false;
+      try {
+        await fetch('https://quge5.com/88/tag.min.js', { mode: 'no-cors', cache: 'no-store' });
+        return false;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function startSplashSequence() {
+      const overlay = document.getElementById('splashOverlay');
+      const normalContent = document.getElementById('splashNormalContent');
+      const adWarning = document.getElementById('adBlockWarning');
+      const progressBar = document.getElementById('splashProgressBar');
+      const ringCircle = document.getElementById('splashRingCircle');
+      const percentText = document.getElementById('splashPercent');
+      const statusText = document.getElementById('splashStatusText');
+      const tipText = document.getElementById('splashTipText');
+
+      const totalDuration = 10000;
+      const intervalMs = 50;
+      const circumference = 276.46;
+      let elapsed = 0;
+      let adChecked = false;
+      let stopped = false;
+
+      const timer = setInterval(async () => {
+        if (stopped) return;
+        elapsed += intervalMs;
+        const pct = Math.min(100, Math.round((elapsed / totalDuration) * 100));
+
+        progressBar.style.width = `${pct}%`;
+        ringCircle.style.strokeDashoffset = `${circumference - (circumference * pct) / 100}`;
+        percentText.textContent = `${toBnDigits(pct)}%`;
+
+        const statusIdx = Math.min(SPLASH_STATUS_STEPS.length - 1, Math.floor((pct / 100) * SPLASH_STATUS_STEPS.length));
+        statusText.textContent = SPLASH_STATUS_STEPS[statusIdx];
+
+        const tipIdx = Math.floor(elapsed / 2500) % STUDY_TIPS.length;
+        tipText.textContent = STUDY_TIPS[tipIdx];
+
+        if (!adChecked && elapsed >= 1500) {
+          adChecked = true;
+          const isBlocked = (await detectAdBlockerBait()) || (await isAdNetworkBlocked());
+          if (isBlocked) {
+            stopped = true;
+            clearInterval(timer);
+            normalContent.classList.add('hidden');
+            adWarning.classList.remove('hidden');
+            return;
+          }
+        }
+
+        if (elapsed >= totalDuration) {
+          stopped = true;
+          clearInterval(timer);
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => { overlay.classList.add('hidden'); loadAds(); }, 700);
+        }
+      }, intervalMs);
+    }
+
+    // =====================================================
+    // 2. IN-PLACE 10-SECOND STEP LOADER (NO SCROLL JUMP)
+    // =====================================================
+    function clearStepTimer() {
+      if (state.stepTimerId) {
+        clearInterval(state.stepTimerId);
+        state.stepTimerId = null;
+      }
+      const panel = document.getElementById('stepLoaderPanel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    function showSkeletonCards(count = 6) {
+      const grid = document.getElementById('contentGrid');
+      document.getElementById('emptyState').classList.add('hidden');
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        html += `
+          <div class="p-5 rounded-2xl glass-surface border border-slate-200/80 dark:border-slate-800/80 shadow-soft">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl skeleton"></div>
+              <div class="w-20 h-6 rounded-full skeleton"></div>
+            </div>
+            <div class="w-3/4 h-5 rounded-md skeleton mb-2"></div>
+            <div class="w-1/3 h-3 rounded-md skeleton mb-4"></div>
+            <div class="w-full h-3.5 rounded-md skeleton mb-2"></div>
+            <div class="w-5/6 h-3.5 rounded-md skeleton mb-5"></div>
+            <div class="w-full h-10 rounded-xl skeleton"></div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function runStepLoader(onComplete, skeletonCount = 6) {
+      clearStepTimer();
+      renderBreadcrumb();
+
+      const panel = document.getElementById('stepLoaderPanel');
+      const bar = document.getElementById('stepLoaderBar');
+      const pctEl = document.getElementById('stepLoaderPercent');
+      const statusEl = document.getElementById('stepLoaderStatus');
+      const tipEl = document.getElementById('stepLoaderTip');
+
+      panel.classList.remove('hidden');
+      bar.style.width = '0%';
+      pctEl.textContent = '০%';
+      showSkeletonCards(skeletonCount);
+
+      const totalDuration = 10000;
+      const intervalMs = 50;
+      let elapsed = 0;
+      const randomTipStart = Math.floor(Math.random() * STUDY_TIPS.length);
+
+      state.stepTimerId = setInterval(() => {
+        elapsed += intervalMs;
+        const pct = Math.min(100, Math.round((elapsed / totalDuration) * 100));
+        bar.style.width = `${pct}%`;
+        pctEl.textContent = `${toBnDigits(pct)}%`;
+
+        const statusIdx = Math.min(STEP_STATUS_MESSAGES.length - 1, Math.floor((pct / 100) * STEP_STATUS_MESSAGES.length));
+        statusEl.textContent = STEP_STATUS_MESSAGES[statusIdx];
+
+        const tipIdx = (randomTipStart + Math.floor(elapsed / 2500)) % STUDY_TIPS.length;
+        tipEl.textContent = STUDY_TIPS[tipIdx];
+
+        if (elapsed >= totalDuration) {
+          clearStepTimer();
+          onComplete();
+        }
+      }, intervalMs);
+    }
+
+    // =====================================================
+    // Safe Theme Toggle
+    // =====================================================
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('fcr_theme_v4');
+      } catch (e) {
+        saved = null;
+      }
+      const html = document.documentElement;
+      if (saved === 'dark') {
+        html.classList.add('dark');
+        html.classList.remove('light');
+      } else {
+        html.classList.add('light');
+        html.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      html.classList.toggle('light', !isDark);
+      try {
+        localStorage.setItem('fcr_theme_v4', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // =====================================================
+    // Overview Stats & Marquee
+    // =====================================================
+    function renderOverview() {
+      const { totalPlatforms, totalCourses, freeCount, paidCount } = getTotals();
+      const bnPlat = toBnDigits(totalPlatforms) + 'টি';
+      const hb = document.getElementById('heroPlatBadge'); if (hb) hb.textContent = bnPlat;
+      const hc = document.getElementById('heroPlatCount'); if (hc) hc.textContent = bnPlat;
+      const mc = document.getElementById('marqueePlatCount'); if (mc) mc.textContent = bnPlat;
+      if (typeof SPLASH_STATUS_STEPS !== 'undefined') {
+        SPLASH_STATUS_STEPS[2] = `${bnPlat} প্ল্যাটফর্মের সার্ভার থেকে তথ্য সিঙ্ক হচ্ছে...`;
+      }
+
+      document.getElementById('overviewStatsGrid').innerHTML = `
+        <div class="p-4 sm:p-5 rounded-2xl glass-surface border border-slate-200/80 dark:border-slate-800/80 shadow-soft">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">মোট প্ল্যাটফর্ম</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">${toBnDigits(totalPlatforms)}টি</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl glass-surface border border-slate-200/80 dark:border-slate-800/80 shadow-soft">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">মোট কোর্স</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">${toBnDigits(totalCourses)}টি</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl glass-surface border border-emerald-200 dark:border-emerald-900/70 shadow-soft">
+          <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">ফ্রি রিসোর্স</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-300">${toBnDigits(freeCount)}টি</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl glass-surface border border-amber-200 dark:border-amber-900/70 shadow-soft">
+          <p class="text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">পেইড ব্যাচ</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-300">${toBnDigits(paidCount)}টি</p>
+        </div>
+      `;
+
+      const pills = EDTECH_DATA.map(plat => {
+        const hasFree = plat.courses.some(c => c.type === 'free');
+        const badgeText = hasFree ? 'ফ্রি / পেইড' : 'পেইড';
+        const badgeCls = hasFree
+          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+          : 'bg-amber-500/15 text-amber-700 dark:text-amber-300';
+        return `
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm shrink-0">
+            ${renderPlatformBadge(plat, 'w-8 h-8', 'text-[9px]')}
+            <span class="text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">${escapeHtml(plat.name)}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${badgeText}</span>
+          </div>
+        `;
+      }).join('');
+
+      const marquee = document.getElementById('platformMarquee');
+      marquee.innerHTML = pills + pills;
+      bindLogoFallbacks(marquee);
+    }
+
+    function renderDirectoryStatsBar() {
+      const { totalPlatforms, totalCourses, freeCount, paidCount } = getTotals();
+      document.getElementById('statsBar').innerHTML = `
+        <div class="p-3.5 rounded-2xl glass-surface border border-slate-200/80 dark:border-slate-800/80 shadow-soft">
+          <p class="text-xs text-slate-500 dark:text-slate-400">মোট প্ল্যাটফর্ম</p>
+          <p class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">${toBnDigits(totalPlatforms)}টি</p>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-surface border border-slate-200/80 dark:border-slate-800/80 shadow-soft">
+          <p class="text-xs text-slate-500 dark:text-slate-400">মোট কোর্স</p>
+          <p class="text-xl font-extrabold text-slate-900 dark:text-white">${toBnDigits(totalCourses)}টি</p>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-surface border border-emerald-200 dark:border-emerald-900/70 shadow-soft">
+          <p class="text-xs text-emerald-600 dark:text-emerald-400">ফ্রি রিসোর্স</p>
+          <p class="text-xl font-extrabold text-emerald-600 dark:text-emerald-300">${toBnDigits(freeCount)}টি</p>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-surface border border-amber-200 dark:border-amber-900/70 shadow-soft">
+          <p class="text-xs text-amber-600 dark:text-amber-400">পেইড ব্যাচ</p>
+          <p class="text-xl font-extrabold text-amber-600 dark:text-amber-300">${toBnDigits(paidCount)}টি</p>
+        </div>
+      `;
+    }
+
+    // =====================================================
+    // Navigation Actions (ZERO window.scrollTo!)
+    // =====================================================
+    function navigateToOverview() {
+      clearStepTimer();
+      state.view = 'overview';
+      state.step = 0;
+      state.platformId = null;
+      state.categoryId = null;
+      state.groupKey = null;
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      const navInput = document.getElementById('navSearchInput');
+      if (navInput) navInput.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('directorySection').classList.add('hidden');
+      document.getElementById('overviewSection').classList.remove('hidden');
+    }
+
+    function enterDirectory() {
+      state.view = 'directory';
+      state.step = 0;
+      state.platformId = null;
+      state.categoryId = null;
+      state.groupKey = null;
+      document.getElementById('overviewSection').classList.add('hidden');
+      document.getElementById('directorySection').classList.remove('hidden');
+      renderDirectoryStatsBar();
+      document.getElementById('sectionHeader').innerHTML = `
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 mb-2">ধাপ ১ / ৪</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">প্ল্যাটফর্মগুলো লোড হচ্ছে...</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">${toBnDigits(EDTECH_DATA.length)}টি EdTech প্ল্যাটফর্মের তালিকা প্রস্তুত করা হচ্ছে।</p>
+      `;
+      runStepLoader(() => render(), 6);
+    }
+
+    function enterDirectoryWithFilter(filterVal) {
+      setFilter(filterVal, false);
+      enterDirectory();
+    }
+
+    function navigateToPlatforms() {
+      state.step = 0;
+      state.platformId = null;
+      state.categoryId = null;
+      state.groupKey = null;
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      const navInput = document.getElementById('navSearchInput');
+      if (navInput) navInput.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      runStepLoader(() => render(), 6);
+    }
+
+    function goBack() {
+      if (state.searchQuery.trim()) {
+        clearSearch();
+        return;
+      }
+      if (state.step === 3) {
+        state.step = 2;
+        state.groupKey = null;
+        runStepLoader(() => render(), 3);
+      } else if (state.step === 2) {
+        state.step = 1;
+        state.categoryId = null;
+        runStepLoader(() => render(), 4);
+      } else if (state.step === 1) {
+        state.step = 0;
+        state.platformId = null;
+        runStepLoader(() => render(), 6);
+      } else {
+        navigateToOverview();
+      }
+    }
+
+    function selectPlatform(platformId) {
+      state.platformId = platformId;
+      state.categoryId = null;
+      state.groupKey = null;
+      state.step = 1;
+      runStepLoader(() => render(), 4);
+    }
+
+    function selectCategory(categoryId) {
+      state.categoryId = categoryId;
+      state.groupKey = null;
+      state.step = 2;
+      runStepLoader(() => render(), 3);
+    }
+
+    function selectGroup(groupKey) {
+      state.groupKey = groupKey;
+      state.step = 3;
+      runStepLoader(() => render(), 3);
+    }
+
+    function handleSearch(val) {
+      clearStepTimer();
+      state.searchQuery = val || '';
+      const mainInput = document.getElementById('searchInput');
+      const navInput = document.getElementById('navSearchInput');
+      if (mainInput && mainInput.value !== state.searchQuery) mainInput.value = state.searchQuery;
+      if (navInput && navInput.value !== state.searchQuery) navInput.value = state.searchQuery;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery.trim());
+
+      if (state.view === 'overview' && state.searchQuery.trim()) {
+        state.view = 'directory';
+        document.getElementById('overviewSection').classList.add('hidden');
+        document.getElementById('directorySection').classList.remove('hidden');
+        renderDirectoryStatsBar();
+      }
+      render();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      const navInput = document.getElementById('navSearchInput');
+      if (navInput) navInput.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function setFilter(filterVal, shouldRender = true) {
+      state.filter = filterVal;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filterVal;
+        btn.className = active
+          ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-sm'
+          : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+      if (shouldRender && state.view === 'directory') {
+        clearStepTimer();
+        render();
+      }
+    }
+
+    function resetAll() {
+      setFilter('all', false);
+      navigateToPlatforms();
+    }
+
+    // =====================================================
+    // Render Breadcrumb
+    // =====================================================
+    function renderBreadcrumb() {
+      const bc = document.getElementById('breadcrumb');
+
+      if (state.searchQuery.trim()) {
+        bc.innerHTML = `
+          <button type="button" onclick="navigateToOverview()" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">হোম</button>
+          <span class="text-slate-400">›</span>
+          <button type="button" onclick="clearSearch()" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">প্ল্যাটফর্ম</button>
+          <span class="text-slate-400">›</span>
+          <span class="text-indigo-600 dark:text-indigo-400 font-bold">সার্চ: "${escapeHtml(state.searchQuery)}"</span>
+        `;
+        return;
+      }
+
+      const items = [
+        `<button type="button" onclick="navigateToOverview()" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">হোম</button>`,
+        `<span class="text-slate-400">›</span>`,
+        `<button type="button" onclick="navigateToPlatforms()" class="${state.step === 0 ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'hover:text-indigo-600 dark:hover:text-indigo-400'} transition-colors">প্ল্যাটফর্ম</button>`
+      ];
+
+      const platform = EDTECH_DATA.find(p => p.id === state.platformId);
+      if (platform && state.step >= 1) {
+        items.push(`<span class="text-slate-400">›</span>`);
+        items.push(`
+          <button type="button" onclick="selectPlatform('${platform.id}')" class="inline-flex items-center gap-1.5 ${state.step === 1 ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'hover:text-indigo-600 dark:hover:text-indigo-400'} transition-colors">
+            ${renderPlatformBadge(platform, 'w-5 h-5', 'text-[6px]')}
+            <span>${escapeHtml(platform.name)}</span>
+          </button>
+        `);
+      }
+
+      if (state.categoryId && state.step >= 2) {
+        items.push(`<span class="text-slate-400">›</span>`);
+        items.push(`<button type="button" onclick="selectCategory('${state.categoryId}')" class="${state.step === 2 ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'hover:text-indigo-600 dark:hover:text-indigo-400'} transition-colors">${escapeHtml(CATEGORY_META[state.categoryId].name)}</button>`);
+      }
+
+      if (state.groupKey && state.step >= 3 && platform) {
+        const sample = platform.courses.find(c => c.category === state.categoryId && c.group === state.groupKey);
+        items.push(`<span class="text-slate-400">›</span>`);
+        items.push(`<span class="text-indigo-600 dark:text-indigo-400 font-bold">${escapeHtml(sample ? sample.groupBn : state.groupKey)}</span>`);
+      }
+
+      bc.innerHTML = items.map((it, idx) => `<span class="crumb-in" style="animation-delay:${idx * 35}ms">${it}</span>`).join('');
+      bindLogoFallbacks(bc);
+    }
+
+    // =====================================================
+    // Render Course Card
+    // =====================================================
+    function renderCourseCard(course, metaText, platform) {
+      const isPaid = course.type === 'paid';
+      const q = state.searchQuery || '';
+      const platId = platform ? platform.id : '';
+      const key = getCourseKey(course, platId);
+      const isSaved = savedCourses.has(key);
+      const safeKey = escapeHtml(key).replace(/'/g, '&#39;');
+      const badgeClass = isPaid
+        ? 'bg-amber-50 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
+        : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      const btnClass = isPaid
+        ? 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white'
+        : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white';
+
+      const platformHeader = platform
+        ? `<div class="flex items-center gap-2 mb-2.5">
+             ${renderPlatformBadge(platform, 'w-7 h-7', 'text-[8px]')}
+             <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 leading-tight">${highlightText(metaText || platform.name, q)}</span>
+           </div>`
+        : '';
+
+      return `
+        <div class="card-lift spot-card flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-soft hover:shadow-elevated">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeClass}">
+                ${highlightText(course.feeLabel, q)}
+              </span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                  ${isPaid ? 'পেইড' : 'ফ্রি'}
+                </span>
+                <button type="button" onclick="toggleSaveCourse('${safeKey}', this)" data-tip="${isSaved ? 'সংরক্ষণ সরান' : 'সংরক্ষণ করুন'}" aria-label="কোর্স সংরক্ষণ" aria-pressed="${isSaved}" class="save-btn ${isSaved ? 'saved' : ''} p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-rose-400 transition-colors">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            ${platformHeader}
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-2 leading-snug">${highlightText(course.title, q)}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">${highlightText(course.desc, q)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openCourseModal('${safeKey}')" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0">
+              বিস্তারিত
+            </button>
+            <a href="${escapeHtml(course.url)}" target="_blank" rel="noopener noreferrer"
+               class="flex-1 py-2.5 px-4 rounded-xl text-center text-xs sm:text-sm font-bold ${btnClass} shadow-sm transition-all flex items-center justify-center gap-1.5">
+              <span>কোর্সে যান</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // =====================================================
+    // Main Directory Render
+    // =====================================================
+    function render() {
+      renderBreadcrumb();
+
+      const header = document.getElementById('sectionHeader');
+      const grid = document.getElementById('contentGrid');
+      const empty = document.getElementById('emptyState');
+
+      grid.classList.remove('fade-in-up');
+      void grid.offsetWidth;
+      grid.classList.add('fade-in-up');
+
+      // Global Search Mode
+      const q = state.searchQuery.trim().toLowerCase();
+      if (q) {
+        const results = [];
+        EDTECH_DATA.forEach(plat => {
+          plat.courses.forEach(course => {
+            if (!matchesFilter(course, plat.id)) return;
+            const hay = `${plat.name} ${plat.bnName} ${course.category} ${CATEGORY_META[course.category].name} ${course.group} ${course.groupBn} ${course.title} ${course.desc} ${course.feeLabel}`.toLowerCase();
+            if (hay.includes(q)) {
+              results.push({ course, plat, meta: `${plat.name} • ${CATEGORY_META[course.category].name} • ${course.groupBn}` });
+            }
+          });
+        });
+
+        header.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">সার্চ ফলাফল (${toBnDigits(results.length)}টি কোর্স)</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">সংশ্লিষ্ট ওয়েবসাইটে যেতে কোর্সের বাটনে ক্লিক করুন।</p>
+        `;
+
+        if (results.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = results.map(r => renderCourseCard(r.course, r.meta, r.plat)).join('');
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      // Direct Saved Courses View
+      if (state.filter === 'saved' && state.step === 0) {
+        const savedList = [];
+        EDTECH_DATA.forEach(plat => {
+          plat.courses.forEach(course => {
+            if (savedCourses.has(getCourseKey(course, plat.id))) {
+              savedList.push({ course, plat, meta: `${plat.name} • ${CATEGORY_META[course.category].name} • ${course.groupBn}` });
+            }
+          });
+        });
+        header.innerHTML = `
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-200 mb-2">সংরক্ষিত তালিকা</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">সংরক্ষিত কোর্সসমূহ (${toBnDigits(savedList.length)}টি)</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">আপনার বুকমার্ক করা কোর্সগুলো এখানে যেকোনো সময় দেখতে পারবেন।</p>
+        `;
+        if (savedList.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = savedList.map(r => renderCourseCard(r.course, r.meta, r.plat)).join('');
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      // Step 1: Platform Selection
+      if (state.step === 0) {
+        header.innerHTML = `
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 mb-2">ধাপ ১ / ৪</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">প্ল্যাটফর্ম নির্বাচন করুন</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">যেকোনো EdTech প্ল্যাটফর্মে ক্লিক করলে তার ভেতরের সকল কোর্স ক্রমানুসারে দেখতে পাবেন।</p>
+        `;
+
+        const cards = EDTECH_DATA.map(plat => {
+          const filteredCount = plat.courses.filter(c => matchesFilter(c, plat.id)).length;
+          if (state.filter !== 'all' && filteredCount === 0) return '';
+          const tagsHtml = plat.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(t)}</span>`).join('');
+          return `
+            <button type="button" onclick="selectPlatform('${plat.id}')" class="card-lift text-left flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-soft hover:shadow-elevated focus:outline-none">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  ${renderPlatformBadge(plat, 'w-12 h-12', 'text-xs')}
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                    ${toBnDigits(filteredCount)}টি কোর্স
+                  </span>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${escapeHtml(plat.name)}</h3>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">${escapeHtml(plat.bnName)}</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">${escapeHtml(plat.tagline)}</p>
+                <div class="flex flex-wrap gap-1.5 mb-4">${tagsHtml}</div>
+              </div>
+              <div class="flex items-center justify-between text-sm font-bold text-indigo-600 dark:text-indigo-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <span>ক্যাটাগরি দেখুন</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </button>
+          `;
+        }).filter(Boolean);
+
+        if (cards.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          grid.innerHTML = cards.join('');
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      const platform = EDTECH_DATA.find(p => p.id === state.platformId);
+
+      // Step 2: Category Selection
+      if (state.step === 1 && platform) {
+        header.innerHTML = `
+          <div class="flex items-center gap-3.5 mb-2">
+            ${renderPlatformBadge(platform, 'w-12 h-12', 'text-xs')}
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 mb-1">ধাপ ২ / ৪</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${escapeHtml(platform.name)} — ক্যাটাগরি নির্বাচন করুন</h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">আপনি কোন পর্যায়ের কোর্স খুঁজছেন?</p>
+        `;
+
+        const catKeys = ['school', 'college', 'admission', 'free_practice'];
+        const cards = catKeys.map(catId => {
+          const catCourses = platform.courses.filter(c => c.category === catId && matchesFilter(c, platform.id));
+          if (catCourses.length === 0) return '';
+          const meta = CATEGORY_META[catId];
+          return `
+            <button type="button" onclick="selectCategory('${catId}')" class="card-lift text-left flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-soft hover:shadow-elevated focus:outline-none">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    ${getCategoryIcon(meta.icon)}
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    ${toBnDigits(catCourses.length)}টি কোর্স
+                  </span>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1.5">${escapeHtml(meta.name)}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">${escapeHtml(meta.desc)}</p>
+              </div>
+              <div class="flex items-center justify-between text-sm font-bold text-indigo-600 dark:text-indigo-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <span>ক্লাস/বিভাগ দেখুন</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </button>
+          `;
+        }).filter(Boolean);
+
+        if (cards.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          grid.innerHTML = cards.join('');
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      // Step 3: Class / Group / Target Selection
+      if (state.step === 2 && platform && state.categoryId) {
+        const catMeta = CATEGORY_META[state.categoryId];
+        header.innerHTML = `
+          <div class="flex items-center gap-3.5 mb-2">
+            ${renderPlatformBadge(platform, 'w-12 h-12', 'text-xs')}
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 mb-1">ধাপ ৩ / ৪</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${escapeHtml(catMeta.name)} — ক্লাস / বিভাগ / টার্গেট</h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">আপনার নির্দিষ্ট শ্রেণি বা লক্ষ্য নির্বাচন করুন।</p>
+        `;
+
+        const groupMap = new Map();
+        platform.courses.forEach(c => {
+          if (c.category === state.categoryId && matchesFilter(c, platform.id)) {
+            if (!groupMap.has(c.group)) {
+              groupMap.set(c.group, { key: c.group, nameBn: c.groupBn, count: 0 });
+            }
+            groupMap.get(c.group).count += 1;
+          }
+        });
+
+        const groups = Array.from(groupMap.values());
+        if (groups.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          grid.innerHTML = groups.map(grp => `
+            <button type="button" data-group="${escapeHtml(grp.key)}" class="group-card-btn card-lift text-left flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-soft hover:shadow-elevated focus:outline-none">
+              <div>
+                <div class="mb-3">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                    ${toBnDigits(grp.count)}টি চলমান কোর্স
+                  </span>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">${escapeHtml(grp.nameBn)}</h3>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">${escapeHtml(grp.key)}</p>
+              </div>
+              <div class="flex items-center justify-between text-sm font-bold text-indigo-600 dark:text-indigo-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <span>কোর্সগুলো দেখুন</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </button>
+          `).join('');
+
+          grid.querySelectorAll('.group-card-btn').forEach(btn => {
+            btn.addEventListener('click', () => selectGroup(btn.dataset.group));
+          });
+        }
+        bindLogoFallbacks(document);
+        return;
+      }
+
+      // Step 4: Active Course List
+      if (state.step === 3 && platform && state.categoryId && state.groupKey) {
+        const list = platform.courses.filter(
+          c => c.category === state.categoryId && c.group === state.groupKey && matchesFilter(c, platform.id)
+        );
+        const groupLabel = list[0]?.groupBn || state.groupKey;
+
+        header.innerHTML = `
+          <div class="flex items-center gap-3.5 mb-2">
+            ${renderPlatformBadge(platform, 'w-12 h-12', 'text-xs')}
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 mb-1">ধাপ ৪ / ৪</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${escapeHtml(groupLabel)} — চলমান কোর্সসমূহ</h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">${escapeHtml(platform.name)}-এর কোর্সগুলোতে প্রবেশ করতে নিচের বাটনে ক্লিক করুন।</p>
+        `;
+
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          grid.innerHTML = list.map(c => renderCourseCard(c, `${platform.name} • ${groupLabel}`, platform)).join('');
+        }
+        bindLogoFallbacks(document);
+      }
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderOverview();
+      startSplashSequence();
+    });
+  </script>
+<aside id="stickyAd" class="ad-slot" aria-label="বিজ্ঞাপন"><div><small>বিজ্ঞাপন</small><strong>স্পন্সরড অফার</strong></div><a href="https://uplcm.com/4/12614262" target="_blank" rel="sponsored nofollow noopener">অফার দেখুন</a><button type="button" aria-label="বিজ্ঞাপন বন্ধ করুন" onclick="this.parentElement.remove()">×</button></aside>
+<script id="premium-ui-js">
+window.addEventListener('DOMContentLoaded', () => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'scrollBar' }));
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  }, { passive: true });
+
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest('.card-lift, #overviewStatsGrid > div');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+
+  // Ctrl/Cmd + K focuses search (not while the welcome screen is open)
+  const splash = document.getElementById('splashOverlay');
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && splash.classList.contains('hidden')) {
+      e.preventDefault();
+      document.getElementById('navSearchInput').focus();
+    }
+  });
+
+  // Circular theme reveal
+  const plainToggle = window.toggleTheme;
+  window.toggleTheme = () => {
+    if (calm || !document.startViewTransition) return plainToggle();
+    const r = document.getElementById('themeToggle').getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    document.startViewTransition(plainToggle).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(150% at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' });
+    });
+  };
+
+  // Start reveals and counters once the welcome screen closes
+  function startPage() {
+    if (calm) return;
+    const io = new IntersectionObserver(list => list.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.1 });
+    document.querySelectorAll('#overviewSection > *').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    document.querySelectorAll('#overviewStatsGrid p:last-child').forEach(el => {
+      const end = Number(el.textContent.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g, ''));
+      const t0 = performance.now();
+      const step = now => {
+        const k = Math.max(0, Math.min(1, (now - t0) / 1100));
+        el.textContent = toBnDigits(Math.round(end * (1 - Math.pow(1 - k, 3)))) + 'টি';
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  const watch = new MutationObserver(() => {
+    if (splash.classList.contains('hidden')) { watch.disconnect(); startPage(); }
+  });
+  watch.observe(splash, { attributes: true, attributeFilter: ['class'] });
+});
+</script>
+<style id="fx">
+#overviewSection>div:first-child{background:radial-gradient(70% 90% at 92% 0,rgba(53,102,246,.55),transparent 70%),radial-gradient(55% 80% at 0 100%,rgba(255,122,89,.28),transparent 70%),#0d1633}
+#overviewSection>div:first-child::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@property --beam{syntax:"<angle>";inherits:false;initial-value:0deg}
+#overviewSection>div:first-child::before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--beam),transparent 72%,#5c8aff,#ff7a59,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:beam 7s linear infinite}
+@keyframes beam{to{--beam:360deg}}
+#rotator{display:inline-flex;align-items:center;justify-content:center;position:relative;vertical-align:baseline;white-space:nowrap;padding:.02em .32em .08em;margin:0 .06em;border-radius:999px;background:rgba(255,122,89,.16);border:1px solid rgba(255,154,125,.34);box-shadow:0 6px 20px -10px rgba(255,122,89,.55),inset 0 1px 0 rgba(255,255,255,.18);color:#ffab91;overflow:hidden;line-height:1.22;transition:width .62s cubic-bezier(.34,1.56,.64,1),transform .48s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease,background-color .4s ease}
+#rotator::after{content:"";position:absolute;left:14%;right:14%;bottom:4px;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.9;transition:transform .48s cubic-bezier(.34,1.56,.64,1),opacity .3s ease}
+#rotator .rot-txt{display:inline-block;background:none!important;color:inherit!important;white-space:nowrap;transition:opacity .26s ease,transform .42s cubic-bezier(.34,1.56,.64,1),filter .26s ease;will-change:transform,opacity,filter}
+#rotator.out .rot-txt{opacity:0;transform:translateY(-.3em) scale(.86);filter:blur(3px)}
+#rotator.in-pre .rot-txt{opacity:0;transform:translateY(.32em) scale(.84);filter:blur(3px);transition:none}
+#rotator.pop{animation:bubblePop .58s cubic-bezier(.34,1.56,.64,1)}
+#rotator.out::after{opacity:.35;transform:scaleX(.6)}
+@keyframes bubblePop{0%{transform:scale(1)}36%{transform:scale(1.06,.94)}68%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#rotator,#rotator .rot-txt,#rotator::after{transition:none!important;animation:none!important}}
+@media(min-width:640px){#overviewStatsGrid{grid-template-columns:2fr 1fr 1fr}#overviewStatsGrid>:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}#overviewStatsGrid>:first-child p:last-child{font-size:4rem;line-height:1.1}#overviewStatsGrid>:last-child{grid-column:span 2}}
+body>header{transition:translate .35s var(--ease)}body>header.away{translate:0 -130%}
+button,#contentGrid a{position:relative}
+.rip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}.rip i{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.25;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(18);opacity:0}}
+#overviewSection button::after,#contentGrid a::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%) 150% 0/250% 100% no-repeat}
+#overviewSection button:hover::after,#contentGrid a:hover::after{background-position:-50% 0;transition:background-position .8s var(--ease)}
+#overviewSection button{translate:var(--tx,0) var(--ty,0);transition:translate .2s var(--ease),filter .2s}
+#pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:8px;background:var(--card);box-shadow:var(--shade);transition:transform .35s var(--ease),width .35s var(--ease)}
+[role=group]{position:relative}.filter-btn{background:transparent!important;box-shadow:none!important;z-index:1}
+#toasts{position:fixed;right:12px;bottom:100px;z-index:60;display:grid;gap:8px}#toasts div{padding:10px 16px;border-radius:12px;background:#111829;color:#fff;font-size:14px;animation:rise .35s var(--ease)}
+#pal{margin:12vh auto auto;width:min(520px,92vw);border:1px solid var(--line);border-radius:18px;padding:10px;background:var(--card);color:inherit}#pal::backdrop{background:rgba(9,14,28,.55);backdrop-filter:blur(6px)}
+#pal input{width:100%;padding:12px;border-radius:12px;background:transparent;border:1px solid var(--line);font-size:16px}#pal ul{max-height:46vh;overflow:auto;margin-top:8px}#pal li button{width:100%;text-align:left;padding:10px 12px;border-radius:10px}#pal li button:hover,#pal li button:focus-visible{background:rgba(53,102,246,.14)}
+@media(prefers-reduced-motion:reduce){#overviewSection>div:first-child::before,.rip{display:none}}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const $=q=>document.querySelector(q), calm=matchMedia('(prefers-reduced-motion: reduce)').matches, mouse=matchMedia('(hover: hover)').matches;
+  const hl=$('#overviewSection h2 span'); hl.id='rotator';
+  const words=['ফ্রি ও পেইড','SSC ও HSC','ভর্তি প্রস্তুতির']; let w=0;
+  const rotTxt=document.createElement('span'); rotTxt.className='rot-txt'; rotTxt.textContent=hl.textContent.trim()||words[0];
+  hl.textContent=''; hl.append(rotTxt);
+  const measureBubble=(word)=>{
+    const probe=document.createElement('span');
+    const cs=getComputedStyle(hl);
+    probe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;white-space:nowrap;top:-9999px;left:-9999px;';
+    probe.style.font=cs.font;
+    probe.style.fontFamily=cs.fontFamily;
+    probe.style.fontSize=cs.fontSize;
+    probe.style.fontWeight=cs.fontWeight;
+    probe.style.letterSpacing=cs.letterSpacing;
+    probe.style.paddingLeft=cs.paddingLeft;
+    probe.style.paddingRight=cs.paddingRight;
+    probe.style.borderLeftWidth=cs.borderLeftWidth;
+    probe.style.borderRightWidth=cs.borderRightWidth;
+    probe.style.borderStyle='solid';
+    probe.style.boxSizing='border-box';
+    probe.textContent=word;
+    document.body.append(probe);
+    const width=Math.ceil(probe.getBoundingClientRect().width)+2;
+    probe.remove();
+    return width;
+  };
+  const syncBubbleWidth=()=>{ hl.style.width=measureBubble(rotTxt.textContent)+'px'; };
+  syncBubbleWidth();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(syncBubbleWidth);
+  addEventListener('resize',syncBubbleWidth,{passive:true});
+  if(!calm) setInterval(()=>{
+    hl.classList.remove('pop');
+    hl.classList.add('out');
+    setTimeout(()=>{
+      const nextWord=words[++w%words.length];
+      hl.style.width=measureBubble(nextWord)+'px';
+      hl.classList.add('in-pre');
+      hl.classList.remove('out');
+      rotTxt.textContent=nextWord;
+      void hl.offsetWidth;
+      hl.classList.remove('in-pre');
+      hl.classList.add('pop');
+    },260);
+  },2800);
+  let last=0; const head=$('body>header');
+  addEventListener('scroll',()=>{head.classList.toggle('away',scrollY>last&&scrollY>160&&!head.contains(document.activeElement));last=scrollY},{passive:true});
+  document.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('button,#contentGrid a'); if(!b||b.classList.contains('card-lift'))return;
+    const r=b.getBoundingClientRect(), box=document.createElement('span'), dot=document.createElement('i');
+    box.className='rip'; dot.style.left=e.clientX-r.left+'px'; dot.style.top=e.clientY-r.top+'px';
+    box.append(dot); b.append(box); setTimeout(()=>box.remove(),600);
+  });
+  if(mouse&&!calm){
+    let tilted;
+    document.addEventListener('pointermove',e=>{
+      const c=e.target.closest('.card-lift');
+      if(tilted&&tilted!==c) tilted.style.transform='';
+      tilted=c; if(!c)return;
+      const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform=`perspective(800px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-3px)`;
+    });
+    document.querySelectorAll('#overviewSection button').forEach(b=>{
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--tx',(e.clientX-r.left-r.width/2)*.12+'px');b.style.setProperty('--ty',(e.clientY-r.top-r.height/2)*.2+'px')});
+      b.addEventListener('pointerleave',()=>{b.style.removeProperty('--tx');b.style.removeProperty('--ty')});
+    });
+  }
+  const group=$('[role=group]'), pill=document.createElement('span'); pill.id='pill'; group.prepend(pill);
+  const place=()=>{const b=group.querySelector(`[data-filter="${state.filter}"]`);pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft}px)`};
+  new ResizeObserver(place).observe(group);
+  const toasts=document.body.appendChild(Object.assign(document.createElement('div'),{id:'toasts'})); toasts.setAttribute('role','status');
+  const toast=m=>{const d=document.createElement('div');d.textContent=m;toasts.replaceChildren(d);setTimeout(()=>d.remove(),2200)}; window.fcrToast=toast;
+  group.addEventListener('click',e=>{const b=e.target.closest('.filter-btn');if(b){place();toast('ফিল্টার: '+b.textContent.trim())}});
+  $('#themeToggle').addEventListener('click',()=>setTimeout(()=>toast(document.documentElement.classList.contains('dark')?'ডার্ক মোড চালু':'লাইট মোড চালু'),80));
+  const pal=document.body.appendChild(Object.assign(document.createElement('dialog'),{id:'pal'}));
+  pal.innerHTML='<input placeholder="প্ল্যাটফর্মের নাম লিখুন..." aria-label="প্ল্যাটফর্ম খুঁজুন"><ul></ul>';
+  const input=pal.querySelector('input'), ul=pal.querySelector('ul');
+  const list=()=>{const q=input.value.trim().toLowerCase();ul.innerHTML=EDTECH_DATA.filter(p=>(p.name+' '+p.bnName).toLowerCase().includes(q)).map(p=>`<li><button type="button" data-id="${p.id}">${escapeHtml(p.name)}</button></li>`).join('')};
+  input.addEventListener('input',list);
+  ul.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;pal.close();navigateToOverview();enterDirectory();selectPlatform(b.dataset.id)});
+  pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
+  window.openPalette=()=>{input.value='';list();pal.showModal()};
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&$('#splashOverlay').classList.contains('hidden')){e.preventDefault();e.stopImmediatePropagation();if(!pal.open)openPalette()}},true);
+  const open=Object.assign(document.createElement('button'),{type:'button',textContent:'⌘K',onclick:()=>openPalette()});
+  open.className='px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold'; open.setAttribute('aria-label','দ্রুত প্ল্যাটফর্ম খুঁজুন'); open.setAttribute('data-tip','দ্রুত খুঁজুন (⌘K)');
+  $('#themeToggle').before(open);
+});
+</script>
+<style id="fx2">
+#splashOverlay{background:radial-gradient(60% 45% at 50% 22%,#1c2f73,transparent 70%),#090e1c;align-items:safe center}
+#splashOverlay>*:not(.absolute):not(canvas){position:relative;z-index:1}
+#splashOverlay>canvas{position:absolute;inset:0;z-index:0}
+#orbit{--s:min(330px,84vw,44vh);width:var(--s);height:var(--s);margin:0 auto 18px;position:relative;display:grid;place-items:center}
+.orb-ring{position:absolute;inset:0;border:1px solid rgba(144,178,255,.18);border-radius:50%;animation:spin 40s linear infinite}
+.orb-ring.r2{inset:17%;animation:spin 30s linear infinite reverse}
+.sat{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;transform:rotate(var(--a)) translate(var(--d)) rotate(calc(var(--a) * -1))}
+.sat>span{display:block;animation:spin 40s linear infinite reverse;opacity:0}.r2 .sat>span{animation:spin 30s linear infinite}
+.sat.on>span{opacity:1;transition:opacity .6s}
+@keyframes spin{to{rotate:360deg}}
+#orbit .core{position:absolute;width:38%;height:38%}
+#splashPercent{font:800 clamp(22px,6vw,32px) 'Anek Bangla',sans-serif;color:#fff}
+#splashTitle{font-size:clamp(2rem,8vw,3rem);font-weight:800;line-height:1.3;color:#fff;animation:rise .7s var(--ease) backwards}
+#splashTitle em{font-style:normal;color:#ff8f73}
+#splashSub{color:#c2cce8;font-size:14px;margin:4px auto 16px;max-width:26rem;animation:rise .7s .15s var(--ease) backwards}
+#segs{display:flex;justify-content:center;gap:8px;margin-bottom:10px}#segs i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.18);transition:.35s var(--ease)}#segs i.on{width:24px;background:#ff7a59}
+.bar{height:4px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}#splashProgressBar{height:100%;width:0}
+#splashStatusText{color:#dbe6ff;font-size:13px;margin:10px 0}
+#tipBox{border-top:1px solid rgba(255,255,255,.12);padding-top:10px;color:#8d99ae;font-size:12px;min-height:46px}
+#bgfx{position:fixed;inset:0;pointer-events:none;z-index:0}
+body::before{content:"";position:fixed;inset:-20%;pointer-events:none;background:radial-gradient(30% 30% at 20% 25%,rgba(53,102,246,.14),transparent),radial-gradient(28% 28% at 80% 70%,rgba(255,122,89,.12),transparent);animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(6%,-5%) scale(1.1)}}
+#sectionHeader{position:relative;overflow:hidden;padding:20px;border-radius:22px;color:#f6f8ff;background:radial-gradient(70% 120% at 100% 0,rgba(53,102,246,.6),transparent 70%),radial-gradient(50% 100% at 0 100%,rgba(255,122,89,.25),transparent),#0d1633}
+#sectionHeader h2,#sectionHeader p{color:inherit}
+#sectionHeader h2{animation:wipe .7s var(--ease) backwards}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-10px)}to{clip-path:inset(0)}}
+#sectionHeader::before,#stepLoaderPanel::before,#contentGrid>.card-lift:hover::before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--beam),transparent 70%,#5c8aff,#ff7a59,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:beam 4s linear infinite}
+#stepLoaderPanel,#contentGrid>.card-lift{position:relative}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}#steps i{height:4px;border-radius:9px;background:var(--line);transition:background .4s}#steps i.on{background:linear-gradient(90deg,#3566f6,#ff7a59)}
+@media(prefers-reduced-motion:reduce){.sat>span{opacity:1}}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const splash=document.getElementById('splashOverlay');
+  const sats=EDTECH_DATA.map((p,i)=>{
+    const ring=document.querySelector(i%2?'.orb-ring.r2':'.orb-ring.r1');
+    const el=document.createElement('div'); el.className='sat';
+    el.style.setProperty('--a',Math.floor(i/2)*360/Math.ceil(EDTECH_DATA.length/2)+(i%2?15:0)+'deg');
+    el.style.setProperty('--d',`calc(var(--s) * ${i%2?.33:.5})`);
+    el.innerHTML='<span>'+renderPlatformBadge(p,'w-[34px] h-[34px]','text-[8px]')+'</span>';
+    ring.append(el); return el;
+  });
+  bindLogoFallbacks(splash);
+  const pct=document.getElementById('splashPercent'), segs=[...document.querySelectorAll('#segs i')];
+  const update=()=>{
+    const n=Number(pct.textContent.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace('%',''));
+    sats.forEach((e,i)=>e.classList.toggle('on',n>=i*90/sats.length));
+    segs.forEach((e,i)=>e.classList.toggle('on',i<=Math.floor(n/17)));
+  };
+  new MutationObserver(update).observe(pct,{childList:true}); update();
+
+  // particle network (welcome screen and all pages)
+  function network(host,id,color){
+    const c=document.createElement('canvas'); if(id)c.id=id; c.setAttribute('aria-hidden','true'); host.prepend(c);
+    const x=c.getContext('2d'); let W,H,pts=[];
+    const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const maxP=W<640?22:55;pts=Array.from({length:Math.min(maxP,W/20|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()*.4-.2,v:Math.random()*.4-.2}))};
+    size(); addEventListener('resize',size);
+    const draw=()=>{
+      if(!calm)requestAnimationFrame(draw);
+      if(document.hidden||host.classList.contains('hidden'))return;
+      x.clearRect(0,0,W,H);
+      pts.forEach((p,i)=>{
+        p.x=(p.x+p.u+W)%W; p.y=(p.y+p.v+H)%H;
+        x.fillStyle=`rgba(${color},.45)`; x.fillRect(p.x,p.y,2,2);
+        for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+          if(d<110){x.strokeStyle=`rgba(${color},${.18*(1-d/110)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+      });
+    };
+    draw();
+  }
+  network(splash,'', '144,178,255');
+  network(document.body,'bgfx','83,120,220');
+
+  // 4-step indicator on inner pages
+  const header=document.getElementById('sectionHeader');
+  const steps=document.createElement('div'); steps.id='steps'; steps.innerHTML='<i></i><i></i><i></i><i></i>'; header.before(steps);
+  new MutationObserver(()=>[...steps.children].forEach((e,i)=>e.classList.toggle('on',i<=state.step))).observe(header,{childList:true});
+});
+</script>
+
+<style id="fx-upgrades">
+/* 1. Cursor Spotlight Hover Glow (uses --mx / --my already tracked in JS) */
+.card-lift, #overviewStatsGrid > div { position: relative; overflow: hidden; }
+.spot-card::before, #overviewStatsGrid > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .32s ease;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(53, 102, 246, .16), transparent 65%);
+  z-index: 0;
+}
+.dark .spot-card::before, .dark #overviewStatsGrid > div::before {
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 89, .18), transparent 65%);
+}
+.spot-card:hover::before, #overviewStatsGrid > div:hover::before { opacity: 1; }
+.spot-card > *, #overviewStatsGrid > div > * { position: relative; z-index: 1; }
+
+/* 2. Live Search Highlight */
+mark.search-hl {
+  background: rgba(255, 122, 89, .26);
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* 3. Bookmark Heart Bounce */
+.save-btn { color: #8d99ae; }
+.save-btn.saved { color: #f43f5e; border-color: rgba(244, 63, 94, .45) !important; background: rgba(244, 63, 94, .1); }
+.save-btn.saved svg { fill: #f43f5e; stroke: #f43f5e; }
+.save-btn.heart-pop svg { animation: heartPop .42s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.38); }
+  70% { transform: scale(.88); }
+  100% { transform: scale(1); }
+}
+
+/* 4. Breadcrumb Slide-In */
+.crumb-in { display: inline-flex; align-items: center; animation: crumbSlide .28s var(--ease) backwards; }
+@keyframes crumbSlide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 5. Floating Tooltips */
+[data-tip] { position: relative; }
+@media (hover: hover) {
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    white-space: nowrap;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: #111829;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .18s ease, transform .2s var(--ease);
+    z-index: 70;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+  }
+  [data-tip]:hover::after, [data-tip]:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* 6. Course Quick-View Backdrop Blur Modal */
+#courseModal {
+  margin: auto;
+  width: min(560px, 92vw);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 0;
+  background: var(--card);
+  color: inherit;
+  box-shadow: 0 24px 60px -15px rgba(9, 14, 28, .55);
+  overflow: hidden;
+}
+#courseModal[open] { animation: modalPop .28s var(--ease); }
+#courseModal::backdrop {
+  background: rgba(9, 14, 28, .62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 7. Back-to-Top Floating Button with Progress Ring */
+#backToTop {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--card);
+  color: inherit;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .4);
+  display: grid;
+  place-items: center;
+  z-index: 44;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(.9);
+  transition: opacity .25s ease, transform .28s var(--ease);
+}
+#backToTop.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+#backToTop svg.ring { position: absolute; inset: 0; transform: rotate(-90deg); pointer-events: none; }
+#backToTop circle { fill: none; stroke-width: 2.5; }
+#backToTop circle.prog { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 125.66; stroke-dashoffset: 125.66; transition: stroke-dashoffset .1s linear; }
+
+/* 8. Subtle Hero Mouse Parallax */
+#overviewSection > div:first-child {
+  background-position: calc(50% + var(--px, 0px)) calc(50% + var(--py, 0px)), calc(50% - var(--px, 0px)) calc(50% - var(--py, 0px)), center !important;
+  transition: background-position .25s ease-out;
+}
+
+/* 9. Empty State Floating Icon */
+#emptyState > div:first-child { animation: gentleFloat 3.4s ease-in-out infinite alternate; }
+@keyframes gentleFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+/* 10. Toast stacking clearance above backToTop & stickyAd */
+#toasts { bottom: 148px !important; }
+@media (prefers-reduced-motion: reduce) {
+  .crumb-in, #emptyState > div:first-child, .save-btn.heart-pop svg, #courseModal[open] { animation: none !important; }
+}
+</style>
+
+<dialog id="courseModal" aria-label="কোর্সের বিস্তারিত">
+  <div id="courseModalBody"></div>
+</dialog>
+
+<button type="button" id="backToTop" data-tip="ওপরে যান" aria-label="ওপরে যান">
+  <svg class="ring w-full h-full" viewBox="0 0 46 46">
+    <circle cx="23" cy="23" r="20" stroke="rgba(148,163,184,.2)"/>
+    <circle class="prog" id="bttProg" cx="23" cy="23" r="20"/>
+  </svg>
+  <svg class="w-4 h-4 relative z-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+  </svg>
+</button>
+
+<script id="fx-upgrades-js">
+window.addEventListener('DOMContentLoaded', () => {
+  updateSavedBadges();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = matchMedia('(hover: hover)').matches;
+
+  // Course Quick-View Modal
+  const modal = document.getElementById('courseModal');
+  const modalBody = document.getElementById('courseModalBody');
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+  window.openCourseModal = (key) => {
+    let found = null;
+    for (const plat of EDTECH_DATA) {
+      for (const course of plat.courses) {
+        if (getCourseKey(course, plat.id) === key) { found = { plat, course }; break; }
+      }
+      if (found) break;
+    }
+    if (!found) return;
+    const { plat, course } = found;
+    const isPaid = course.type === 'paid';
+    const isSaved = savedCourses.has(key);
+    const safeKey = escapeHtml(key).replace(/'/g, '&#39;');
+    const badgeClass = isPaid
+      ? 'bg-amber-50 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
+      : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+    modalBody.innerHTML = `
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            ${renderPlatformBadge(plat, 'w-11 h-11', 'text-xs')}
+            <div>
+              <p class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(plat.name)} (${escapeHtml(plat.bnName)})</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(CATEGORY_META[course.category]?.name || '')} • ${escapeHtml(course.groupBn || course.group)}</p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('courseModal').close()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="বন্ধ করুন">✕</button>
+        </div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${escapeHtml(course.feeLabel)}</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${isPaid ? 'পেইড ব্যাচ' : 'ফ্রি রিসোর্স'}</span>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2 leading-snug">${escapeHtml(course.title)}</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">${escapeHtml(course.desc)}</p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="toggleSaveCourse('${safeKey}', this)" class="save-btn ${isSaved ? 'saved' : ''} inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+            <span>${isSaved ? 'সংরক্ষিত' : 'সংরক্ষণ করুন'}</span>
+          </button>
+          <a href="${escapeHtml(course.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-colors">
+            অফিসিয়াল কোর্সে যান ↗
+          </a>
+        </div>
+      </div>
+    `;
+    bindLogoFallbacks(modalBody);
+    modal.showModal();
+  };
+
+  // Back-to-Top Floating Button + SVG Progress Ring
+  const btt = document.getElementById('backToTop');
+  const bttProg = document.getElementById('bttProg');
+  const circ = 125.66;
+  const syncBtt = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const pct = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    btt.classList.toggle('show', scrollY > 240);
+    if (bttProg) bttProg.style.strokeDashoffset = String(circ - circ * pct);
+  };
+  addEventListener('scroll', syncBtt, { passive: true });
+  syncBtt();
+  btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
+
+  // Hero Mouse Parallax (desktop only)
+  const hero = document.querySelector('#overviewSection > div:first-child');
+  if (hero && mouse && !calm) {
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width - 0.5) * -18;
+      const py = ((e.clientY - r.top) / r.height - 0.5) * -14;
+      hero.style.setProperty('--px', px.toFixed(1) + 'px');
+      hero.style.setProperty('--py', py.toFixed(1) + 'px');
+    });
+    hero.addEventListener('pointerleave', () => {
+      hero.style.setProperty('--px', '0px');
+      hero.style.setProperty('--py', '0px');
+    });
+  }
+});
+</script>
+
+</body>
+</html>
